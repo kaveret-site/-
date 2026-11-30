@@ -1,0 +1,142 @@
+{
+  "ads": [
+    {
+      "title": "מזרנים מעל כל סטנדרט",
+      "client": "מרקוס רהיטים",
+      "size": "גדול",
+      "image": "/pirsum/img/01.jpg",
+      "thumb": "/pirsum/img/01s.jpg"
+    },
+    {
+      "title": "שמחה פורשת ערך",
+      "client": "שרה לוי אירועים",
+      "size": "רגיל",
+      "image": "/pirsum/img/02.jpg",
+      "thumb": "/pirsum/img/02s.jpg"
+    },
+    {
+      "title": "הבנק נותן הלוואות, אנחנו משיגים תנאים",
+      "client": "PRO מימון",
+      "size": "רגיל",
+      "image": "/pirsum/img/03.jpg",
+      "thumb": "/pirsum/img/03s.jpg"
+    },
+    {
+      "title": "הצעה משתלמת",
+      "client": "PRO מימון",
+      "size": "רגיל",
+      "image": "/pirsum/img/04.jpg",
+      "thumb": "/pirsum/img/04s.jpg"
+    },
+    {
+      "title": "משלימים את התמונה",
+      "client": "מרקוס רהיטים",
+      "size": "רגיל",
+      "image": "/pirsum/img/05.jpg",
+      "thumb": "/pirsum/img/05s.jpg"
+    },
+    {
+      "title": "אירוח בכל מידה",
+      "client": "מרקוס רהיטים",
+      "size": "רגיל",
+      "image": "/pirsum/img/06.jpg",
+      "thumb": "/pirsum/img/06s.jpg"
+    },
+    {
+      "title": "קיץ חם, מחירים מרווחים",
+      "client": "מרקוס רהיטים",
+      "size": "רגיל",
+      "image": "/pirsum/img/07.jpg",
+      "thumb": "/pirsum/img/07s.jpg"
+    },
+    {
+      "title": "לשרטט חלום",
+      "client": "מרקוס רהיטים",
+      "size": "רגיל",
+      "image": "/pirsum/img/08.jpg",
+      "thumb": "/pirsum/img/08s.jpg"
+    },
+    {
+      "title": "שנה טובה ומתוקה",
+      "client": "מרקוס רהיטים",
+      "size": "רגיל",
+      "image": "/pirsum/img/09.jpg",
+      "thumb": "/pirsum/img/09s.jpg"
+    },
+    {
+      "title": "תרגישו בבית",
+      "client": "מרקוס רהיטים",
+      "size": "גדול",
+      "image": "/pirsum/img/10.jpg",
+      "thumb": "/pirsum/img/10s.jpg"
+    },
+    {
+      "title": "לשרטט חלום · חדרי שינה",
+      "client": "מרקוס רהיטים",
+      "size": "רגיל",
+      "image": "/pirsum/img/11.jpg",
+      "thumb": "/pirsum/img/11s.jpg"
+    },
+    {
+      "title": "טעם של עוד",
+      "client": "שרה לוי אירועים",
+      "size": "רגיל",
+      "image": "/pirsum/img/12.jpg",
+      "thumb": "/pirsum/img/12s.jpg"
+    },
+    {
+      "title": "פרסום קורס",
+      "client": "נוספים",
+      "size": "רגיל",
+      "image": "/pirsum/img/13.jpg",
+      "thumb": "/pirsum/img/13s.jpg"
+    },
+    {
+      "title": "שירות סליחות",
+      "client": "נוספים",
+      "size": "רגיל",
+      "image": "/pirsum/img/14.jpg",
+      "thumb": "/pirsum/img/14s.jpg"
+    }
+  ],
+  "projects": [
+    {
+      "title": "בת מצוה",
+      "image": "/pirsum/pj/p1.jpg",
+      "fit": "חיתוך למסגרת"
+    },
+    {
+      "title": "עץ חיים היא",
+      "image": "/pirsum/pj/p2.jpg",
+      "fit": "תמונה שלמה"
+    },
+    {
+      "title": "לט אבות מלאכה",
+      "image": "/pirsum/pj/p3.jpg",
+      "fit": "תמונה שלמה"
+    },
+    {
+      "title": "קישוטי קיר",
+      "image": "/pirsum/pj/p4.jpg",
+      "fit": "תמונה שלמה"
+    }
+  ],
+  "logos": [
+    {
+      "name": "מרקוס רהיטים",
+      "image": "/pirsum/logo/markus.png"
+    },
+    {
+      "name": "PRO מימון",
+      "image": "/pirsum/logo/pro.png"
+    },
+    {
+      "name": "שרה לוי",
+      "image": "/pirsum/logo/sara.png"
+    },
+    {
+      "name": "שרה קרויזר",
+      "image": "/pirsum/logo/kreuzer.png"
+    }
+  ]
+}

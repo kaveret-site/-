@@ -1,0 +1,44 @@
+backend:
+  name: github
+  repo: kaveret-site/-
+  branch: main
+locale: he
+media_folder: uploads
+public_folder: /uploads
+collections:
+  - name: site
+    label: תוכן האתר
+    files:
+      - name: content
+        label: מודעות, פרויקטים ולוגואים
+        file: content/site.json
+        format: json
+        fields:
+          - name: ads
+            label: מודעות (גוררים לשינוי הסדר)
+            label_singular: מודעה
+            widget: list
+            summary: "{{fields.title}} · {{fields.client}}"
+            fields:
+              - { name: title, label: שם המודעה, widget: string }
+              - { name: client, label: לקוח, widget: string, required: false }
+              - { name: size, label: גודל בגריד, widget: select, options: [רגיל, גדול], default: רגיל }
+              - { name: image, label: תמונה, widget: image }
+              - { name: thumb, label: תמונה קטנה (לא חובה), widget: image, required: false }
+          - name: projects
+            label: פרויקטים (גוררים לשינוי הסדר)
+            label_singular: פרויקט
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: שם הפרויקט, widget: string }
+              - { name: image, label: תמונה ראשית, widget: image }
+              - { name: fit, label: הצגת התמונה, widget: select, options: [תמונה שלמה, חיתוך למסגרת], default: תמונה שלמה }
+          - name: logos
+            label: לוגואים של לקוחות
+            label_singular: לוגו
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: שם הלקוח, widget: string }
+              - { name: image, label: לוגו (PNG שקוף), widget: image }
