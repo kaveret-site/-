@@ -322,7 +322,7 @@ html.lbon{overflow:hidden}html.lbon .cur{opacity:0!important}
   <li><a href="../pirsum/#proyektim">פרויקטים</a></li>
   <li><a href="../#gisha">אודות</a></li>
  </ul>
- <a class="kcall" href="../#kesher">דברו איתי</a>
+ <a class="kcall" href="../pirsum/#kesher">דברו איתי</a>
 </nav>
 <main>
 <section class="wrap hero">
@@ -484,7 +484,7 @@ const tiles=[...document.querySelectorAll('#bfs .bp')];
 const rc=el=>{const r=el.getBoundingClientRect();return `inset(${Math.max(0,r.top)}px ${Math.max(0,innerWidth-r.right)}px ${Math.max(0,innerHeight-r.bottom)}px ${Math.max(0,r.left)}px)`};
 const ph=i=>{const o=BB.filter((_,j)=>j!==i).slice(0,2).map(b=>({s:b.logo,lg:1})),p=PH.length?[0,1,2,3].map(k=>({s:PH[(i*2+k)%PH.length]})):[];return [p[0],o[0],p[1],p[2],o[1],p[3]].filter(x=>x&&x.s)};
 function fill(i){const b=BB[i],gal=b.gal.length?b.gal.map(s=>({s})):ph(i),nx=(i+1)%N;
- pn.querySelector('.ppin').innerHTML=`<header class="pph"><span class="ppk">מיתוג ${pad(i+1)}${b.cl?' · '+b.cl:''}</span><h1>${b.t}</h1><i class="ppbar"></i><p class="${b.desc?'':'ppd'}">${b.desc||'כאן יופיע תיאור קצר של המותג.'}</p></header><figure class="pphero">${b.img?`<img src="${b.img}" alt="${b.t}">`:`<img class="lg" src="${b.logo}" alt="${b.t}">`}</figure><div class="ppg">${gal.map((g,k)=>`<figure class="${k%3===0?'w ':''}${g.lg?'lg':''}"><img src="${g.s}" loading="lazy" alt=""></figure>`).join('')}</div><a class="ppnext" href="#" data-n="${nx}"><span>המותג הבא</span><svg class="ppar" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`;
+ pn.querySelector('.ppin').innerHTML=`<header class="pph">${b.cl?`<span class="ppk">${b.cl}</span>`:''}<h1>${b.t}</h1><i class="ppbar"></i><p class="${b.desc?'':'ppd'}">${b.desc||'כאן יופיע תיאור קצר של המותג.'}</p></header><figure class="pphero">${b.img?`<img src="${b.img}" alt="${b.t}">`:`<img class="lg" src="${b.logo}" alt="${b.t}">`}</figure><div class="ppg">${gal.map((g,k)=>`<figure class="${k%3===0?'w ':''}${g.lg?'lg':''}"><img src="${g.s}" loading="lazy" alt=""></figure>`).join('')}</div><a class="ppnext" href="#" data-n="${nx}"><span>המותג הבא</span><svg class="ppar" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`;
  pn.scrollTop=0;pn.classList.remove('in');void pn.offsetWidth;pn.classList.add('in');
  pn.querySelector('.ppnext').onclick=e=>{e.preventDefault();from=tiles[nx]||from;fill(nx)}}
 async function open(i,el){if(busy)return;busy=true;from=el;fill(i);pn.hidden=false;document.documentElement.classList.add('ppon');
