@@ -147,27 +147,32 @@
     {
       "title": "מרקוס רהיטים",
       "client": "מרקוס רהיטים",
-      "image": "/pirsum/logo/markus.png"
+      "image": "/pirsum/logo/markus.png",
+      "color": "#3b3430"
     },
     {
       "title": "PRO מימון",
       "client": "PRO מימון",
-      "image": "/pirsum/logo/pro.png"
+      "image": "/pirsum/logo/pro.png",
+      "color": "#464442"
     },
     {
       "title": "שרה לוי",
       "client": "שרה לוי",
-      "image": "/pirsum/logo/sara.png"
+      "image": "/pirsum/logo/sara.png",
+      "color": "#be4e68"
     },
     {
       "title": "שרה קרויזר",
       "client": "שרה קרויזר",
-      "image": "/pirsum/logo/kreuzer.png"
+      "image": "/pirsum/logo/kreuzer.png",
+      "color": "#c82d3a"
     },
     {
       "title": "מעבל",
       "client": "מעבל",
-      "image": "/pirsum/logo/maabal.png"
+      "image": "/pirsum/logo/maabal.png",
+      "color": "#574238"
     }
   ]
 }
