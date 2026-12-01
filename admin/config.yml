@@ -25,6 +25,15 @@ collections:
               - { name: size, label: גודל בגריד, widget: select, options: [רגיל, גדול], default: רגיל }
               - { name: image, label: תמונה, widget: image }
               - { name: thumb, label: תמונה קטנה (לא חובה), widget: image, required: false }
+          - name: branding
+            label: מיתוג (גוררים לשינוי הסדר)
+            label_singular: עבודת מיתוג
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: שם, widget: string }
+              - { name: client, label: לקוח, widget: string, required: false }
+              - { name: image, label: תמונה, widget: image }
           - name: projects
             label: פרויקטים (גוררים לשינוי הסדר)
             label_singular: פרויקט

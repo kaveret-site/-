@@ -142,5 +142,32 @@
       "name": "מעבל",
       "image": "/pirsum/logo/maabal.png"
     }
+  ],
+  "branding": [
+    {
+      "title": "מרקוס רהיטים",
+      "client": "מרקוס רהיטים",
+      "image": "/pirsum/logo/markus.png"
+    },
+    {
+      "title": "PRO מימון",
+      "client": "PRO מימון",
+      "image": "/pirsum/logo/pro.png"
+    },
+    {
+      "title": "שרה לוי",
+      "client": "שרה לוי",
+      "image": "/pirsum/logo/sara.png"
+    },
+    {
+      "title": "שרה קרויזר",
+      "client": "שרה קרויזר",
+      "image": "/pirsum/logo/kreuzer.png"
+    },
+    {
+      "title": "מעבל",
+      "client": "מעבל",
+      "image": "/pirsum/logo/maabal.png"
+    }
   ]
 }
