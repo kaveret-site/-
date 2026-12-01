@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>כוורת · רעיונות לעמוד הפרויקטים</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;500;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--y:#F3DC45;--bg:#1b1b1b;--tx:#f1ede4;--mu:#8a877f;--line:#3a3a3a;--R:38%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Heebo,system-ui,sans-serif}
+.top{padding:64px 6vw 24px;max-width:1400px;margin:auto}
+.top h1{font:900 clamp(40px,6vw,84px)/1 Heebo;margin:0 0 14px;color:transparent;-webkit-text-stroke:1.5px var(--tx)}
+.top p{color:var(--mu);margin:0;max-width:620px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;padding:24px 6vw 80px;max-width:1400px;margin:auto}
+.card{border:1px solid var(--line);padding:16px 16px 14px;background:#202020}
+.card h3{margin:12px 0 2px;font:800 17px Heebo}
+.card h3 b{color:var(--y);margin-left:6px}
+.card p{margin:0;color:var(--mu);font-size:13.5px;line-height:1.5}
+.sk{position:relative;height:230px;background:#151515;overflow:hidden}
+.sk img{display:block}
+.ph{background:url(../pirsum/pj/p1.jpg) center/cover}
+.ph2{background:url(../pirsum/pj/p2.jpg) center/cover}
+.ph3{background:url(../pirsum/pj/p3.jpg) center/cover}
+.ph4{background:url(../pirsum/pj/p4.jpg) center/cover}
+@keyframes loop{0%,15%{--p:0}50%,65%{--p:1}100%{--p:0}}
+/* 1 ת frame */
+.s1 .leg{position:absolute;right:22px;top:22px;bottom:22px;width:34px;border:1.5px solid var(--tx);border-top:0;display:flex;align-items:center;justify-content:center}
+.s1 .leg span{writing-mode:vertical-rl;transform:rotate(180deg);font:800 13px Heebo;letter-spacing:.1em}
+.s1 .roof{position:absolute;right:22px;left:22px;top:22px;height:1.5px;background:var(--tx)}
+.s1 .im{position:absolute;right:70px;left:22px;top:38px;bottom:22px;border-bottom-left-radius:var(--R)}
+/* 2 progress bar */
+.s2 .im{position:absolute;inset:20px 20px 60px}
+.s2 .names{position:absolute;bottom:16px;right:20px;left:20px;display:flex;justify-content:space-between;font:500 12px Heebo;color:var(--mu)}
+.s2 .bar{position:absolute;bottom:12px;height:5px;width:22%;background:var(--y);animation:mv 5s ease-in-out infinite}
+@keyframes mv{0%,20%{right:20px}33%,53%{right:38%}66%,86%{right:calc(78% - 20px)}100%{right:20px}}
+/* 3 reveal from bar */
+.s3 .im{position:absolute;inset:20px;animation:rv 4s cubic-bezier(.7,0,.2,1) infinite}
+@keyframes rv{0%,12%{clip-path:inset(0 46% 0 46%)}45%,80%{clip-path:inset(0 0 0 0 round 0 0 0 30%)}100%{clip-path:inset(0 46% 0 46%)}}
+/* 4 columns */
+.s4{display:flex;gap:8px;padding:20px}
+.s4 div{flex:1;transition:flex .6s cubic-bezier(.2,.8,.2,1);border-bottom-left-radius:28px}
+.s4 div:first-child{flex:1}
+.s4:hover div{flex:.35}.s4 div:hover{flex:4}
+.s4 div:nth-child(1){animation:c1 6s infinite}
+@keyframes c1{0%,40%{flex:4}50%,100%{flex:1}}
+/* 5 corners */
+.s5{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:20px}
+.s5 div:nth-child(1){border-bottom-left-radius:60px}.s5 div:nth-child(2){border-bottom-right-radius:60px}
+.s5 div:nth-child(3){border-top-left-radius:60px}.s5 div:nth-child(4){border-top-right-radius:60px}
+/* 6 outline fills */
+.s6 .fr{position:absolute;inset:22px;border:1.5px solid var(--tx);border-bottom-left-radius:var(--R);overflow:hidden}
+.s6 .fill{position:absolute;inset:0;background:var(--y);transform:translateY(100%);animation:fl 4s ease-in-out infinite}
+@keyframes fl{0%,15%{transform:translateY(100%)}45%,75%{transform:none}100%{transform:translateY(100%)}}
+.s6 .im{position:absolute;inset:18px;border-bottom-left-radius:30%}
+/* 7 bar counter */
+.s7 .im{position:absolute;inset:20px 20px 64px}
+.s7 .cnt{position:absolute;bottom:22px;right:20px;display:flex;gap:7px}
+.s7 .cnt i{width:9px;height:26px;border:1.5px solid var(--tx)}
+.s7 .cnt i:nth-child(2){background:var(--y);border-color:var(--y)}
+.s7 .lbl{position:absolute;bottom:24px;left:20px;font:800 14px Heebo}
+/* 8 filled title */
+.s8{display:flex;align-items:center;justify-content:center}
+.s8 h4{margin:0;font:900 56px/1 Heebo;color:transparent;-webkit-text-stroke:1.5px var(--tx);position:relative}
+.s8 h4::after{content:attr(data-t);position:absolute;inset:0;color:var(--y);-webkit-text-stroke:0;animation:tf 4s ease-in-out infinite}
+@keyframes tf{0%,15%{clip-path:inset(100% 0 0 0)}50%,80%{clip-path:inset(0)}100%{clip-path:inset(100% 0 0 0)}}
+/* 9 divider */
+.s9 .a,.s9 .b{position:absolute;right:20px;left:20px;height:70px}
+.s9 .a{top:20px}.s9 .b{bottom:20px}
+.s9 .dv{position:absolute;top:50%;right:20px;width:110px;height:10px;margin-top:-5px;background:var(--tx)}
+.s9 .cv{position:absolute;top:calc(50% + 5px);right:20px;width:40px;height:40px;border-right:10px solid var(--tx);border-bottom-right-radius:40px;border-bottom:0}
+.s9 .cv{border:0;background:radial-gradient(circle at 0 100%,transparent 30px,var(--tx) 31px);width:40px;height:30px}
+/* 10 giant letter */
+.s10 .big{position:absolute;left:-30px;top:-40px;font:900 330px/1 Heebo;color:transparent;-webkit-text-stroke:1.5px #555;animation:drift 8s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateY(30px)}}
+.s10 .im{position:absolute;inset:40px 40px 40px 120px}
+
+/* ===== live combo ===== */
+.combo{border-top:1px solid var(--line);margin-top:20px}
+.combo .head{padding:70px 6vw 10px;max-width:1400px;margin:auto}
+.combo .head h2{font:900 clamp(34px,5vw,64px)/1 Heebo;margin:0 0 8px}
+.combo .head h2 span{color:var(--y)}
+.combo .head p{color:var(--mu);margin:0}
+.pr{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(70px,7vw,110px);gap:28px;align-items:center;padding:8vh 6vw;max-width:1400px;margin:auto}
+.pr .ttl{writing-mode:vertical-rl;transform:rotate(180deg);font:900 clamp(30px,3.6vw,54px)/1 Heebo;justify-self:center;color:transparent;-webkit-text-stroke:1.3px var(--tx);transition:color .6s}
+.pr.on .ttl{color:var(--tx);-webkit-text-stroke-color:transparent}
+.frame{position:relative;height:78vh;border:1.5px solid #5a5853;border-bottom-left-radius:min(22vw,260px);padding:clamp(14px,2vw,26px);transition:border-color .5s}
+.frame .ff{position:absolute;inset:-1.5px;border-bottom-left-radius:inherit;background:var(--y);transform:scaleY(0);transform-origin:bottom;transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.frame:hover{border-color:var(--y)}
+.frame:hover .ff{transform:scaleY(1)}
+.frame .pic{position:relative;width:100%;height:100%;border-bottom-left-radius:min(18vw,220px);background:#111 center/contain no-repeat;clip-path:inset(0 calc(50% - 7px) 0 calc(50% - 7px));transition:clip-path 1.3s cubic-bezier(.7,0,.2,1)}
+.frame .pic.cv{background-size:cover}
+.pr.on .frame .pic{clip-path:inset(0 0 0 0)}
+.frame .pic::before{content:"";position:absolute;inset:0;background:var(--y);opacity:1;transition:opacity .6s .9s;border-bottom-left-radius:inherit}
+.pr.on .frame .pic::before{opacity:0}
+.bars{position:fixed;left:26px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px;z-index:5;opacity:0;transition:opacity .4s}
+.bars.show{opacity:1}
+.bars i{display:block;width:8px;height:30px;border:1.5px solid var(--tx);transition:background .4s,border-color .4s,height .4s;cursor:pointer}
+.bars i.on{background:var(--y);border-color:var(--y);height:52px}
+.end{height:50vh;display:flex;align-items:center;justify-content:center;color:var(--mu)}
+@media(max-width:700px){.pr{grid-template-columns:1fr;gap:12px}.pr .ttl{writing-mode:horizontal-tb;transform:none;justify-self:start;order:-1}.frame{height:62vh}.bars{left:10px}}
+</style></head><body>
+<header class="top"><h1>10 רעיונות</h1><p>לעמוד הפרויקטים, בשפה של האותיות החלולות: המלבן הצר, הפינה המעוגלת והקו הדק. הסקיצות זזות לבד; בחלק אפשר גם לעבור עם העכבר. בסוף העמוד: השילוב 3+6+7 בגרסה חיה.</p></header>
+<section class="grid">
+ <div class="card"><div class="sk s1"><i class="roof"></i><div class="leg"><span>בת מצוה</span></div><div class="im ph"></div></div><h3><b>1</b>מסגרת ת׳</h3><p>הרגל הדקה של האות היא הכותרת האנכית, והפינה המעוגלת חותכת את התמונה.</p></div>
+ <div class="card"><div class="sk s2"><div class="im ph2"></div><div class="names"><span>בת מצוה</span><span>עץ חיים</span><span>לט אבות</span></div><i class="bar"></i></div><h3><b>2</b>המלבן כמחוון</h3><p>המלבן הצר זז בגלילה ונעצר מתחת לשם הפרויקט הפעיל.</p></div>
+ <div class="card"><div class="sk s3"><div class="im ph"></div></div><h3><b>3</b>חשיפה מתוך הפס</h3><p>בהתחלה רואים רק פס צר, ובגלילה הוא נפתח לתמונה המלאה.</p></div>
+ <div class="card"><div class="sk s4"><div class="ph"></div><div class="ph2"></div><div class="ph3"></div><div class="ph4"></div></div><h3><b>4</b>רצועת עמודים</h3><p>כל פרויקט הוא עמוד צר; במעבר עכבר הוא מתרחב והאחרים מצטמצמים. (נסי עם העכבר)</p></div>
+ <div class="card"><div class="sk s5"><div class="ph"></div><div class="ph2"></div><div class="ph3"></div><div class="ph4"></div></div><h3><b>5</b>פינה מעוגלת חותכת</h3><p>לכל תמונה הפינה הקעורה של האות, בכל פעם בצד אחר, כמו פזל.</p></div>
+ <div class="card"><div class="sk s6"><div class="fr"><i class="fill"></i><div class="im ph3"></div></div></div><h3><b>6</b>מסגרת חלולה שמתמלאת</h3><p>מסגרת דקה בלבד, ובמעבר עכבר היא מתמלאת בצהוב כמו האותיות בפתיחה.</p></div>
+ <div class="card"><div class="sk s7"><div class="im ph4"></div><div class="cnt"><i></i><i></i><i></i><i></i></div><span class="lbl">קישוטי קיר</span></div><h3><b>7</b>מונה של פסים</h3><p>במקום מספרים: פסים צרים, הפעיל צהוב ושאר הפסים חלולים.</p></div>
+ <div class="card"><div class="sk s8"><h4 data-t="עץ חיים">עץ חיים</h4></div><h3><b>8</b>כותרת שמתמלאת</h3><p>שם הפרויקט באותיות חלולות ענקיות, שמתמלאות מלמטה למעלה בגלילה.</p></div>
+ <div class="card"><div class="sk s9"><div class="a ph"></div><i class="dv"></i><div class="b ph2"></div></div><h3><b>9</b>פס מפריד</h3><p>בין פרויקט לפרויקט עובר המלבן הצר כמפריד קצר ועבה.</p></div>
+ <div class="card"><div class="sk s10"><span class="big">ת</span><div class="im ph3"></div></div><h3><b>10</b>אות ענקית ברקע</h3><p>ת׳ או כ׳ חלולה ענקית מאחורי כל פרויקט, שזזה לאט בגלילה.</p></div>
+</section>
+
+<section class="combo">
+ <div class="head"><h2>השילוב <span>3+6+7</span></h2><p>גללי למטה: כל תמונה נפתחת מתוך פס צהוב צר, הכותרת מתמלאת, והפסים בצד מראים איפה את. מעבר עכבר על התמונה ממלא את המסגרת בצהוב.</p></div>
+ <div id="list"></div>
+ <div class="end">— סוף ההדגמה —</div>
+</section>
+<nav class="bars" id="bars"></nav>
+<script>
+const P=[['בת מצוה','p1.jpg',1],['עץ חיים היא','p2.jpg',0],['לט אבות מלאכה','p3.jpg',0],['קישוטי קיר','p4.jpg',0]];
+const L=document.getElementById('list'),B=document.getElementById('bars');
+L.innerHTML=P.map(([t,f,c])=>`<article class="pr"><div class="frame"><i class="ff"></i><div class="pic${c?' cv':''}" style="background-image:url(../pirsum/pj/${f})"></div></div><h3 class="ttl">${t}</h3></article>`).join('');
+B.innerHTML=P.map(()=>'<i></i>').join('');
+const prs=[...L.children],bs=[...B.children];
+bs.forEach((b,i)=>b.onclick=()=>prs[i].scrollIntoView({behavior:'smooth',block:'center'}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');const i=prs.indexOf(e.target);bs.forEach((b,j)=>b.classList.toggle('on',j===i))}}),{threshold:.45});prs.forEach(p=>io.observe(p));
+new IntersectionObserver(es=>es.forEach(e=>B.classList.toggle('show',e.isIntersecting)),{threshold:0}).observe(L);
+</script>
+</body></html>
