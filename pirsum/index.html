@@ -301,7 +301,7 @@ document.getElementById('heroPoster').src=ad(Math.min(9,A.length-1),1);document.
 /* hero: posters gently roll one under the other */
 window.kRoll=(st,src,n,j,step)=>{if(!st||n<3||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  let fr=st.querySelector('.poster:not(.back)'),bk=st.querySelector('.poster.back');
- let busy=false;const go=async()=>{if(document.hidden||busy)return;busy=true;const E='cubic-bezier(.65,0,.35,1)',D=1100;
+ let busy=false;const go=async()=>{if(document.hidden||busy)return;busy=true;const E='cubic-bezier(.65,0,.35,1)',D=650;
   [fr,bk].forEach(p=>{p.style.transformOrigin='0 0';p.style.transition='none'});
   const a=fr.animate([{translate:'0 0',scale:'1',filter:'brightness(1)',zIndex:2},{zIndex:1,offset:.5},{translate:'-34.8% 17.8%',scale:'.87',filter:'brightness(.7)',zIndex:1}],{duration:D,easing:E,fill:'forwards'});
   const b=bk.animate([{translate:'0 0',scale:'1',filter:'brightness(.7)',zIndex:1},{zIndex:2,offset:.5},{translate:'40% -20.5%',scale:'1.15',filter:'brightness(1)',zIndex:2}],{duration:D,easing:E,fill:'forwards'});
@@ -309,8 +309,8 @@ window.kRoll=(st,src,n,j,step)=>{if(!st||n<3||matchMedia('(prefers-reduced-motio
   fr.classList.add('back');bk.classList.remove('back');const d=fr.dataset.d;fr.dataset.d=bk.dataset.d;bk.dataset.d=d;
   a.cancel();b.cancel();[fr,bk]=[bk,fr];
   j=((j+step)%n+n)%n;const im=new Image();im.src=src(j);try{await im.decode()}catch(e){}
-  const o=bk.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'});await o.finished;bk.src=src(j);
-  await bk.animate([{opacity:0},{opacity:1}],{duration:380,fill:'forwards'}).finished;o.cancel();bk.getAnimations().forEach(x=>x.cancel());
+  const o=bk.animate([{opacity:1},{opacity:0}],{duration:120,fill:'forwards'});await o.finished;bk.src=src(j);
+  await bk.animate([{opacity:0},{opacity:1}],{duration:200,fill:'forwards'}).finished;o.cancel();bk.getAnimations().forEach(x=>x.cancel());
   requestAnimationFrame(()=>[fr,bk].forEach(p=>p.style.transition=''));busy=false};
  setTimeout(()=>setInterval(go,2000),2200)};
 kRoll(document.querySelector('.hero:not(.phero) .stage'),k=>ad(k,1),A.length,Math.min(8,A.length-2),-1);
