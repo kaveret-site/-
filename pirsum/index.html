@@ -591,4 +591,8 @@ if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
  if(st)scrollTo({top:st.end-2,behavior:sm?'smooth':'auto'});else el.scrollIntoView({behavior:sm?'smooth':'auto'})};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#kesher"]');if(!a)return;e.preventDefault();e.stopImmediatePropagation();const b=document.getElementById('kbtn');if(b&&b.getAttribute('aria-expanded')==='true')b.click();setTimeout(()=>go(true),b&&b.getAttribute('aria-expanded')==='true'?0:0)},true);
 if(location.hash==='#kesher')addEventListener('load',()=>setTimeout(()=>{window.ScrollTrigger&&ScrollTrigger.refresh();go(false)},300));})();
-</script></body></html>
+</script><script>(()=>{const m=document.getElementById('kmenu');if(!m)return;const L=[...m.querySelectorAll('li a')],by=t=>L.find(a=>a.textContent.trim()===t);
+const top=id=>{const e=document.getElementById(id);return e?e.getBoundingClientRect().top+scrollY:1e9};
+function spy(){const y=scrollY+innerHeight*.4,k=y>=top('proyektim')?'פרויקטים':y>=top('mitug-intro')?'מיתוג':'פרסום',cur=by(k);
+ L.forEach(a=>{const on=a===cur;a.classList.toggle('here',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')})}
+addEventListener('scroll',spy,{passive:true});addEventListener('load',spy);const b=document.getElementById('kbtn');b&&b.addEventListener('click',spy,true);spy();})();</script></body></html>
