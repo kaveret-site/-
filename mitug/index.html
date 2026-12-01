@@ -191,6 +191,16 @@ main{position:relative;z-index:1}
 .bfs .fcap small{font:500 12px Heebo;letter-spacing:.14em;color:rgba(255,255,255,.7)}
 .bfs .fcap .ix{position:static;opacity:1;font:600 13px Heebo;color:rgba(255,255,255,.7)}
 @media(max-width:700px){.bfs .fr{width:88vw;height:62vh}.bfs .fim img{max-width:76%}}
+
+/* frame fills the whole screen */
+.bfs .bp{place-items:stretch}
+.bfs .fr{width:auto;height:auto;margin:0;border-width:1px 0 0;background:none}
+.bfs .bp:last-child .fr{border-bottom-width:1px}
+.bfs .fim img{max-width:min(54vw,760px);max-height:46vh}
+.bfs .fcap{height:76px;padding:0 6vw}
+.bfs .fim{inset:0 0 76px 0}
+.bfs .fcap b{font-size:clamp(18px,1.8vw,26px)}
+@media(max-width:700px){.bfs .fr{width:auto;height:auto}.bfs .fim img{max-width:76vw}}
 </style><script>try{if(sessionStorage.getItem('kmorph')){document.documentElement.classList.add('morphin');sessionStorage.removeItem('kmorph')}}catch(_){}</script>
 <style>
 html.morphin .stage .sun{animation:none}
