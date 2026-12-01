@@ -201,6 +201,22 @@ main{position:relative;z-index:1}
 .bfs .fim{inset:0 0 76px 0}
 .bfs .fcap b{font-size:clamp(18px,1.8vw,26px)}
 @media(max-width:700px){.bfs .fr{width:auto;height:auto}.bfs .fim img{max-width:76vw}}
+
+/* like the ad tiles, at screen size */
+.bfs{background:var(--card)!important}
+.bfs .fr,.bfs .fcap{border-color:var(--line)!important}
+.bfs .cta{display:none}
+.bfs .fim{inset:34px 0 76px 0;overflow:hidden}
+.bfs .bdisc{position:absolute;inset:12% 14% 0 34%;border-radius:0 0 0 38%;background:var(--y);transform:translateY(101%);transition:transform 1s cubic-bezier(.2,.8,.2,1) .15s}
+.bfs .bp:nth-child(even) .bdisc{inset:12% 34% 0 14%;border-radius:0 0 38% 0}
+.bfs .bp.on .bdisc{transform:none}
+.bfs .bcard{position:relative;width:min(44vw,680px);max-height:78%;aspect-ratio:16/10;background:#f1ece4;display:grid;place-items:center;box-shadow:0 24px 50px rgba(0,0,0,.45);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.bfs .bp:hover .bcard{transform:scale(1.03)}
+.bfs .bp.wh img,.bfs .bp img{filter:none}
+.bfs .fim .bcard img{max-width:64%;max-height:52%}
+.bfs .fcap b{color:var(--tx)}
+.bfs .fcap small,.bfs .fcap .ix{color:var(--mu)}
+@media(max-width:700px){.bfs .bcard{width:80vw}.bfs .bdisc{inset:20% 6% 0 20%}}
 </style><script>try{if(sessionStorage.getItem('kmorph')){document.documentElement.classList.add('morphin');sessionStorage.removeItem('kmorph')}}catch(_){}</script>
 <style>
 html.morphin .stage .sun{animation:none}
@@ -446,7 +462,7 @@ if(document.documentElement.classList.contains('morphin')){const c=document.getE
             {duration:900,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'}).finished.then(()=>c.remove())})}
 const BR=D.branding||[],bcol=i=>(BR[i]&&BR[i].color)||'#3b3430',bwh=i=>!(BR[i]&&BR[i].logo_color===true);
 (()=>{const bf=document.getElementById('bfs');if(!bf||!A.length)return;const N=A.length,pad=n=>String(n).padStart(2,'0');
-bf.innerHTML=A.map((a,i)=>`<button class="bp${bwh(i)?' wh':''}" data-i="${i}" aria-label="${a[0]}"><span class="fr"><span class="fim"><img alt="${a[0]}" src="${ad(i)}"></span><span class="fcap"><span><b>${a[0]}</b><small>${(CL[a[1]]||a[1])&&(CL[a[1]]||a[1])!==a[0]?(CL[a[1]]||a[1]):'מיתוג'}</small></span><span class="ix">${pad(i+1)} / ${pad(N)}</span></span></span><span class="cta">לצפייה במותג</span></button>`).join('');
+bf.innerHTML=A.map((a,i)=>`<button class="bp${bwh(i)?' wh':''}" data-i="${i}" aria-label="${a[0]}"><span class="fr"><span class="fim"><i class="bdisc"></i><span class="bcard"><img alt="${a[0]}" src="${ad(i)}"></span></span><span class="fcap"><span><b>${a[0]}</b><small>${(CL[a[1]]||a[1])&&(CL[a[1]]||a[1])!==a[0]?(CL[a[1]]||a[1]):'מיתוג'}</small></span><span class="ix">${pad(i+1)} / ${pad(N)}</span></span></span><span class="cta">לצפייה במותג</span></button>`).join('');
 bf.style.backgroundColor=bcol(0);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');bf.style.backgroundColor=bcol(+e.target.dataset.i)}else e.target.classList.remove('on')}),{threshold:.5});
 bf.querySelectorAll('.bp').forEach(p=>{io.observe(p);p.onclick=()=>{const t=g.querySelector(`.ad[data-i="${p.dataset.i}"]`);t&&t.click()}});})();

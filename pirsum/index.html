@@ -195,6 +195,22 @@ main{position:relative;z-index:1}
 .bfs .fim{inset:0 0 76px 0}
 .bfs .fcap b{font-size:clamp(18px,1.8vw,26px)}
 @media(max-width:700px){.bfs .fr{width:auto;height:auto}.bfs .fim img{max-width:76vw}}
+
+/* like the ad tiles, at screen size */
+.bfs{background:var(--card)!important}
+.bfs .fr,.bfs .fcap{border-color:var(--line)!important}
+.bfs .cta{display:none}
+.bfs .fim{inset:34px 0 76px 0;overflow:hidden}
+.bfs .bdisc{position:absolute;inset:12% 14% 0 34%;border-radius:0 0 0 38%;background:var(--y);transform:translateY(101%);transition:transform 1s cubic-bezier(.2,.8,.2,1) .15s}
+.bfs .bp:nth-child(even) .bdisc{inset:12% 34% 0 14%;border-radius:0 0 38% 0}
+.bfs .bp.on .bdisc{transform:none}
+.bfs .bcard{position:relative;width:min(44vw,680px);max-height:78%;aspect-ratio:16/10;background:#f1ece4;display:grid;place-items:center;box-shadow:0 24px 50px rgba(0,0,0,.45);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.bfs .bp:hover .bcard{transform:scale(1.03)}
+.bfs .bp.wh img,.bfs .bp img{filter:none}
+.bfs .fim .bcard img{max-width:64%;max-height:52%}
+.bfs .fcap b{color:var(--tx)}
+.bfs .fcap small,.bfs .fcap .ix{color:var(--mu)}
+@media(max-width:700px){.bfs .bcard{width:80vw}.bfs .bdisc{inset:20% 6% 0 20%}}
 </style><script>try{if(sessionStorage.getItem('kmorph')){document.documentElement.classList.add('morphin');sessionStorage.removeItem('kmorph')}}catch(_){}</script>
 <style>
 html.morphin .stage .sun{animation:none}
@@ -452,7 +468,7 @@ if(document.documentElement.classList.contains('morphin')){const c=document.getE
             {duration:900,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'}).finished.then(()=>c.remove())})}
 const BX=(D.branding||[]).map(x=>({t:x.title||'',l:x.logo||x.image,c:x.color||'#3b3430',w:x.logo_color!==true}));
 (()=>{const bf=document.getElementById('mitugs');if(!bf||!BX.length)return;const N=BX.length,pad=n=>String(n).padStart(2,'0');
-bf.innerHTML=BX.map((b,i)=>`<a class="bp${b.w?' wh':''}" href="../mitug/" data-i="${i}"><span class="fr"><span class="fim"><img alt="${b.t}" src="${b.l}"></span><span class="fcap"><span><b>${b.t}</b><small>מיתוג</small></span><span class="ix">${pad(i+1)} / ${pad(N)}</span></span></span><span class="cta">לכל המיתוגים</span></a>`).join('');
+bf.innerHTML=BX.map((b,i)=>`<a class="bp${b.w?' wh':''}" href="../mitug/" data-i="${i}"><span class="fr"><span class="fim"><i class="bdisc"></i><span class="bcard"><img alt="${b.t}" src="${b.l}"></span></span><span class="fcap"><span><b>${b.t}</b><small>מיתוג</small></span><span class="ix">${pad(i+1)} / ${pad(N)}</span></span></span><span class="cta">לכל המיתוגים</span></a>`).join('');
 bf.style.backgroundColor=BX[0].c;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');bf.style.backgroundColor=BX[+e.target.dataset.i].c}else e.target.classList.remove('on')}),{threshold:.5});
 bf.querySelectorAll('.bp').forEach(p=>io.observe(p));})();
