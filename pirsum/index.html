@@ -101,6 +101,22 @@ main{position:relative;z-index:1}
 /* lightbox motion */
 @media(prefers-reduced-motion:reduce){.ad .im{clip-path:none}.split .ch,.hero .lead,.hero .btns,.kick,.ad .cap,.ad .no{opacity:1;transform:none;animation:none}.mq-in{animation:none}}
 .btn.arw{width:48px;height:48px;padding:0;display:grid;place-items:center;border-radius:9px}.btn.arw:hover{transform:none}.ad .im{inset:16px 0 66px 0}.ad img{max-height:97%;max-width:90%}.ad .disc{inset:12% 12% 0 1%}.ad:nth-child(even) .disc{inset:12% 1% 0 12%}
+.pj .ws-track.k4{align-items:center;gap:clamp(8px,1vw,14px);padding-inline-start:4vw}
+.k4 .col{flex:none;position:relative;height:80svh;width:clamp(100px,10vw,170px);overflow:hidden;background:#eceae4;border-radius:0 0 0 clamp(40px,5vw,90px);cursor:pointer;transition:width .85s cubic-bezier(.2,.8,.2,1);outline:0}
+.k4 .col:nth-child(even){border-radius:0 0 clamp(40px,5vw,90px) 0}
+.k4 .col.on{width:min(56vw,980px)}
+.k4 .col img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .6s}
+.k4 .col:not(.on) img{transform:scale(1.15);filter:brightness(.8)}
+.k4 .col.contain.on img{object-fit:contain;padding:3% 4%}
+.k4 .col h2{position:absolute;bottom:clamp(16px,2vw,28px);right:clamp(10px,1.2vw,18px);margin:0;writing-mode:vertical-rl;transform:rotate(180deg);font:900 clamp(26px,2.8vw,46px)/1 Heebo;color:#fff;white-space:nowrap;text-shadow:0 2px 18px rgba(0,0,0,.55);z-index:1}
+.k4 .col.contain.on h2{color:#111;text-shadow:none}
+.k4 .col .bar{position:absolute;top:0;right:0;height:8px;width:0;background:var(--y);transition:width .8s .2s cubic-bezier(.2,.8,.2,1);z-index:1}
+.k4 .col.on .bar{width:clamp(90px,10vw,160px)}
+.k4 .w-end4{flex:none;width:56vw;height:100svh;margin-inline-start:4vw;background:var(--y);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 6vw}
+.k4 .w-end4 h2{font:900 clamp(44px,6vw,100px)/.95 Heebo;margin:0 0 26px}
+.k4 .w-end4 .go{display:inline-block;font:700 15px Heebo;text-decoration:none;border-radius:9px;padding:8px 22px;background:#111;color:#fff;transition:background .2s,color .2s}
+.k4 .w-end4 .go:hover{background:#fff;color:#111}
+@media(max-width:700px){.pj .ws-track.k4{display:flex;flex-direction:column;padding:16px;height:auto}.k4 .col{width:100%;height:16vh;transition:height .7s cubic-bezier(.2,.8,.2,1)}.k4 .col.on{width:100%;height:62vh}.k4 .col h2{writing-mode:horizontal-tb;transform:none}.k4 .w-end4{width:auto;height:auto;margin:16px -16px -16px;padding:48px 20px}}
 </style><script>try{if(sessionStorage.getItem('kmorph')){document.documentElement.classList.add('morphin');sessionStorage.removeItem('kmorph')}}catch(_){}</script>
 <style>
 html.morphin .stage .sun{animation:none}
@@ -316,14 +332,17 @@ b.addEventListener('click',()=>set(!b.classList.contains('on')));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&b.classList.contains('on'))set(false)});
 m.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h&&h[0]==='#'){e.preventDefault();set(false);setTimeout(()=>document.querySelector(h).scrollIntoView({behavior:'smooth'}),60);return}if(a.classList.contains('here')){e.preventDefault();set(false);scrollTo({top:0,behavior:'smooth'})}}));})();</script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script><script>(()=>{
 const W=(D.projects||[]).map(p=>[p.title||'',p.image,p.fit==='חיתוך למסגרת'?'cover':'contain']);
-const tr=document.getElementById('track'),pbar=document.getElementById('pbar');
-tr.innerHTML=W.map(([t,src,fit])=>`<article class="wp"><div class="tx"><h2>${t}</h2></div><div class="pim ${fit}"><img alt="${t}" src="${src}" loading="lazy"></div></article>`).join('')+
-`<div class="wp w-end"><div class="in"><h2>יש לך<br>משהו לבנות?</h2><a class="go" href="../#kesher">דברו איתי</a></div></div>`;
+const tr=document.getElementById('track'),pbar=document.getElementById('pbar');tr.classList.add('k4');
+tr.innerHTML=W.map(([t,src,fit],i)=>`<article class="col ${fit}${i?'':' on'}" tabindex="0"><img alt="${t}" src="${src}" loading="lazy"><h2>${t}</h2><i class="bar"></i></article>`).join('')+
+`<div class="w-end4"><h2>יש לך<br>משהו לבנות?</h2><a class="go" href="../#kesher">דברו איתי</a></div>`;
+const cs=[...tr.querySelectorAll('.col')],on=x=>cs.forEach(y=>y.classList.toggle('on',y===x));
+let hov=null,auto=0;
+cs.forEach(x=>{x.addEventListener('mouseenter',()=>{hov=x;on(x)});x.addEventListener('mouseleave',()=>{hov=null;on(cs[auto])});x.addEventListener('click',()=>{on(x)});x.addEventListener('focus',()=>on(x))});
 if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
  ScrollTrigger.matchMedia({'(min-width:701px) and (prefers-reduced-motion:no-preference)':()=>{
-  const dist=()=>tr.scrollWidth-innerWidth;
-  const tw=gsap.to(tr,{x:dist,ease:'none',scrollTrigger:{trigger:'#ws',start:'top top',end:()=>'+='+dist()*0.8,scrub:0.5,pin:true,invalidateOnRefresh:true,onUpdate:s=>{pbar.style.transform=`scaleX(${s.progress})`}}});
-  tr.querySelectorAll('.pim:not(.contain)>img').forEach(img=>gsap.fromTo(img,{xPercent:-6},{xPercent:6,ease:'none',scrollTrigger:{trigger:img.parentNode,containerAnimation:tw,start:'left right',end:'right left',scrub:true}}));
+  const dist=()=>tr.scrollWidth-innerWidth,endW=()=>tr.querySelector('.w-end4').offsetWidth+innerWidth*.04,n=cs.length;
+  const tl=gsap.timeline({scrollTrigger:{trigger:'#ws',start:'top top',end:()=>'+='+(n+1.2)*innerHeight*.5,scrub:0.5,pin:true,invalidateOnRefresh:true,onUpdate:s=>{pbar.style.transform=`scaleX(${s.progress})`;const k=Math.min(n-1,Math.floor(tl.time()));if(k!==auto){auto=k;if(!hov)on(cs[k])}}}});
+  tl.to(tr,{x:()=>Math.max(0,dist()-endW()),ease:'none',duration:n}).to(tr,{x:dist,ease:'power1.inOut',duration:1.2});
  }});
  addEventListener('load',()=>ScrollTrigger.refresh());}
 })();</script></body></html>
