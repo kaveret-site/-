@@ -149,6 +149,9 @@
         },
         {
           "image": "/pirsum/pj/ec-5.jpg"
+        },
+        {
+          "image": "/pirsum/pj/ec-6.jpg"
         }
       ]
     },
@@ -160,7 +163,7 @@
     {
       "title": "קישוטי קיר",
       "image": "/pirsum/pj/p4.jpg",
-      "fit": "תמונה שלמה"
+      "fit": "חיתוך למסגרת"
     }
   ],
   "logos": [
