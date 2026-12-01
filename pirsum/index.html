@@ -241,6 +241,14 @@ main{position:relative;z-index:1}
 .k4 .col,.k4 .col.contain{background:#111!important}.k4 .col img{-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.08) 0,rgba(0,0,0,.45) 22%,#000 55%);mask-image:linear-gradient(to top,rgba(0,0,0,.08) 0,rgba(0,0,0,.45) 22%,#000 55%)}
 
 .ke .hol{color:#111;-webkit-text-stroke:0}.ke .hol::after{display:none}
+
+/* thin line under the brand caption */
+.bfs .fcap{border-bottom:1px solid var(--line)}
+/* brand panel */
+.bpn .pphero,.bpn .ppg figure.lg{background:#f1ece4}
+.bpn .pphero{aspect-ratio:16/8;align-items:center}
+.bpn .pphero img.lg{max-width:46%;max-height:52%}
+.bpn .ppg figure.lg img{object-fit:contain;padding:14%}
 </style><script>try{if(sessionStorage.getItem('kmorph')){document.documentElement.classList.add('morphin');sessionStorage.removeItem('kmorph')}}catch(_){}</script>
 <style>
 html.morphin .stage .sun{animation:none}
@@ -511,6 +519,26 @@ bf.innerHTML=BX.map((b,i)=>`<a class="bp${b.w?' wh':''}" href="../mitug/" data-i
 bf.style.backgroundColor=BX[0].c;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');bf.style.backgroundColor=BX[+e.target.dataset.i].c}else e.target.classList.remove('on')}),{threshold:.5});
 bf.querySelectorAll('.bp').forEach(p=>io.observe(p));})();
+const BB=(D.branding||[]).map(x=>({t:x.title||'',cl:x.client||'',logo:x.logo||x.image,img:x.logo?x.image:'',gal:(x.gallery||[]).map(g=>typeof g==='string'?g:g.image).filter(Boolean),desc:x.desc||''})),PH=A.map((_,k)=>ad(k,1));
+(()=>{if(!BB.length)return;const N=BB.length,pad=n=>String(n).padStart(2,'0');
+const pn=document.createElement('div');pn.className='pp bpn';pn.hidden=true;pn.setAttribute('role','dialog');pn.setAttribute('aria-modal','true');
+pn.innerHTML='<button class="ppx" aria-label="סגירה"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="ppin"></div>';
+document.body.appendChild(pn);
+const E='cubic-bezier(.7,0,.2,1)';let from=null,busy=false;
+const tiles=[...document.querySelectorAll('#mitugs .bp')];
+const rc=el=>{const r=el.getBoundingClientRect();return `inset(${Math.max(0,r.top)}px ${Math.max(0,innerWidth-r.right)}px ${Math.max(0,innerHeight-r.bottom)}px ${Math.max(0,r.left)}px)`};
+const ph=i=>{const o=BB.filter((_,j)=>j!==i).slice(0,2).map(b=>({s:b.logo,lg:1})),p=PH.length?[0,1,2,3].map(k=>({s:PH[(i*2+k)%PH.length]})):[];return [p[0],o[0],p[1],p[2],o[1],p[3]].filter(x=>x&&x.s)};
+function fill(i){const b=BB[i],gal=b.gal.length?b.gal.map(s=>({s})):ph(i),nx=(i+1)%N;
+ pn.querySelector('.ppin').innerHTML=`<header class="pph"><span class="ppk">מיתוג ${pad(i+1)}${b.cl?' · '+b.cl:''}</span><h1>${b.t}</h1><i class="ppbar"></i><p class="${b.desc?'':'ppd'}">${b.desc||'כאן יופיע תיאור קצר של המותג.'}</p></header><figure class="pphero">${b.img?`<img src="${b.img}" alt="${b.t}">`:`<img class="lg" src="${b.logo}" alt="${b.t}">`}</figure><div class="ppg">${gal.map((g,k)=>`<figure class="${k%3===0?'w ':''}${g.lg?'lg':''}"><img src="${g.s}" loading="lazy" alt=""></figure>`).join('')}</div><a class="ppnext" href="#" data-n="${nx}"><span>המותג הבא</span><svg class="ppar" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`;
+ pn.scrollTop=0;pn.classList.remove('in');void pn.offsetWidth;pn.classList.add('in');
+ pn.querySelector('.ppnext').onclick=e=>{e.preventDefault();from=tiles[nx]||from;fill(nx)}}
+async function open(i,el){if(busy)return;busy=true;from=el;fill(i);pn.hidden=false;document.documentElement.classList.add('ppon');
+ await pn.animate([{clipPath:rc(el)},{clipPath:'inset(0 0 0 0)'}],{duration:850,easing:E}).finished;busy=false;pn.querySelector('.ppx').focus({preventScroll:true})}
+async function close(){if(busy||pn.hidden)return;busy=true;
+ await pn.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:from?rc(from):'inset(50% 50% 50% 50%)'}],{duration:650,easing:E,fill:'forwards'}).finished;
+ pn.hidden=true;pn.getAnimations().forEach(a=>a.cancel());document.documentElement.classList.remove('ppon');busy=false}
+pn.querySelector('.ppx').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+tiles.forEach((t,i)=>{t.onclick=null;t.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();open(i,t)},true);const c=t.querySelector('.cta');if(c)c.textContent='לצפייה במותג'});})();
 </script><script>(()=>{const b=document.getElementById('kbtn'),m=document.getElementById('kmenu');
 const set=o=>{b.classList.toggle('on',o);b.setAttribute('aria-expanded',o);document.documentElement.classList.toggle('kopen',o);
  if(o){m.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('open')))}else{m.classList.remove('open');setTimeout(()=>{if(!m.classList.contains('open'))m.hidden=true},800)}};

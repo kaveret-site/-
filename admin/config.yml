@@ -44,7 +44,14 @@ collections:
               - { name: color, label: "צבע רקע (קוד צבע, למשל #3b3430)", widget: string, default: "#3b3430" }
               - { name: logo, label: לוגו למסך המלא, widget: image, required: false, hint: "אם ריק, תוצג התמונה" }
               - { name: logo_color, label: "להציג את הלוגו בצבעים המקוריים (אחרת בלבן)", widget: boolean, default: false, required: false }
-              - { name: image, label: תמונה בלחיצה, widget: image }
+              - { name: image, label: תמונה ראשית בחלונית, widget: image }
+              - { name: desc, label: תיאור קצר, widget: text, required: false }
+              - name: gallery
+                label: תמונות נוספות
+                label_singular: תמונה
+                widget: list
+                required: false
+                field: { name: image, label: תמונה, widget: image }
           - name: projects
             label: פרויקטים (גוררים לשינוי הסדר)
             label_singular: פרויקט
