@@ -169,7 +169,7 @@ main{position:relative;z-index:1}
 /* branding: full screen per brand */
 .bfs{position:relative;background:#1b1b1b;transition:background-color .9s ease}
 .bfs .bp{height:100vh;height:100svh;display:grid;place-items:center;position:relative;cursor:pointer;border:0;width:100%;background:none;padding:0;font:inherit;color:#fff}
-.bfs .bp img{max-width:min(54vw,760px);max-height:44vh;object-fit:contain;opacity:0;transform:scale(.9) translateY(30px);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.bfs .bp img{object-fit:contain;opacity:0;transform:scale(.9) translateY(30px);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.8,.2,1)}
 .bfs .bp.wh img{filter:brightness(0) invert(1)}
 .bfs .bp.on img{opacity:1;transform:none}
 .bfs .nm,.bfs .ix,.bfs .cta{position:absolute;opacity:0;transition:opacity .9s .3s}
@@ -180,6 +180,17 @@ main{position:relative;z-index:1}
 .bfs .bp:hover .cta{background:#fff;color:#1b1b1b}
 .bfs .bp.on .nm,.bfs .bp.on .ix,.bfs .bp.on .cta{opacity:1}
 @media(max-width:700px){.bfs .bp img{max-width:76vw}}
+
+/* brand frame, like the ad tiles */
+.bfs .fr{position:relative;width:min(64vw,940px);height:min(70vh,640px);border:1px solid rgba(255,255,255,.24);background:rgba(0,0,0,.1);display:block;opacity:0;transform:translateY(24px);transition:opacity .8s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.bfs .bp.on .fr{opacity:1;transform:none}
+.bfs .fim{position:absolute;inset:0 0 66px 0;display:grid;place-items:center}
+.bfs .fim img{max-width:62%;max-height:58%}
+.bfs .fcap{position:absolute;inset:auto 0 0 0;height:66px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 18px;border-top:1px solid rgba(255,255,255,.24);text-align:right}
+.bfs .fcap b{display:block;font:800 17px/1.15 Heebo;color:#fff}
+.bfs .fcap small{font:500 12px Heebo;letter-spacing:.14em;color:rgba(255,255,255,.7)}
+.bfs .fcap .ix{position:static;opacity:1;font:600 13px Heebo;color:rgba(255,255,255,.7)}
+@media(max-width:700px){.bfs .fr{width:88vw;height:62vh}.bfs .fim img{max-width:76%}}
 </style><script>try{if(sessionStorage.getItem('kmorph')){document.documentElement.classList.add('morphin');sessionStorage.removeItem('kmorph')}}catch(_){}</script>
 <style>
 html.morphin .stage .sun{animation:none}
@@ -425,7 +436,7 @@ if(document.documentElement.classList.contains('morphin')){const c=document.getE
             {duration:900,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'}).finished.then(()=>c.remove())})}
 const BR=D.branding||[],bcol=i=>(BR[i]&&BR[i].color)||'#3b3430',bwh=i=>!(BR[i]&&BR[i].logo_color===true);
 (()=>{const bf=document.getElementById('bfs');if(!bf||!A.length)return;const N=A.length,pad=n=>String(n).padStart(2,'0');
-bf.innerHTML=A.map((a,i)=>`<button class="bp${bwh(i)?' wh':''}" data-i="${i}" aria-label="${a[0]}"><img alt="${a[0]}" src="${ad(i)}"><span class="nm">${a[0]}${(CL[a[1]]||a[1])&&(CL[a[1]]||a[1])!==a[0]?`<small>${CL[a[1]]||a[1]}</small>`:''}</span><span class="ix">${pad(i+1)} / ${pad(N)}</span><span class="cta">לצפייה במותג</span></button>`).join('');
+bf.innerHTML=A.map((a,i)=>`<button class="bp${bwh(i)?' wh':''}" data-i="${i}" aria-label="${a[0]}"><span class="fr"><span class="fim"><img alt="${a[0]}" src="${ad(i)}"></span><span class="fcap"><span><b>${a[0]}</b><small>${(CL[a[1]]||a[1])&&(CL[a[1]]||a[1])!==a[0]?(CL[a[1]]||a[1]):'מיתוג'}</small></span><span class="ix">${pad(i+1)} / ${pad(N)}</span></span></span><span class="cta">לצפייה במותג</span></button>`).join('');
 bf.style.backgroundColor=bcol(0);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');bf.style.backgroundColor=bcol(+e.target.dataset.i)}else e.target.classList.remove('on')}),{threshold:.5});
 bf.querySelectorAll('.bp').forEach(p=>{io.observe(p);p.onclick=()=>{const t=g.querySelector(`.ad[data-i="${p.dataset.i}"]`);t&&t.click()}});})();
