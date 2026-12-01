@@ -148,6 +148,11 @@ main{position:relative;z-index:1}
 .pp.in .pph h1{animation-delay:.25s}.pp.in .ppbar{animation-delay:.35s}.pp.in .pph p{animation-delay:.4s}.pp.in .pphero{animation-delay:.45s}.pp.in .ppg figure{animation-delay:.55s}
 @keyframes ppup{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 @media(max-width:700px){.ppx{top:12px;left:12px}.ppg{grid-template-columns:1fr}.ppg figure{aspect-ratio:4/5}}
+.stage .poster{z-index:2}.stage .poster.back{z-index:1}
+.phero h1{white-space:nowrap;font-size:clamp(56px,8.4vw,150px)}
+.phero{grid-template-columns:minmax(0,5fr) minmax(0,6fr);border-top:1px solid var(--line);margin-top:clamp(60px,8vw,120px)}
+.phero .stage .sun{inset:6% 18% 10% 4%;border-radius:0 0 38% 0;transform-origin:0 0}
+@media(max-width:860px){.phero .stage{order:2}}
 </style><script>try{if(sessionStorage.getItem('kmorph')){document.documentElement.classList.add('morphin');sessionStorage.removeItem('kmorph')}}catch(_){}</script>
 <style>
 html.morphin .stage .sun{animation:none}
@@ -260,7 +265,15 @@ html.lbon{overflow:hidden}html.lbon .cur{opacity:0!important}
 </section>
 <div class="marq" aria-hidden="true"><div class="mq-in" id="mq"></div></div>
 <section class="wrap"><div class="grid" id="grid"></div></section>
-<div class="nextp" id="proyektim"><span class="nt">פרויקטים</span></div>
+<section class="wrap hero phero" id="proyektim">
+ <div class="stage" aria-hidden="true">
+  <i class="sun"></i><i class="ln"></i><img class="poster back" id="pjBack" alt=""><img class="poster" id="pjFront" alt="">
+ </div>
+ <div>
+  <h1 aria-label="פרויקטים"><span class="w">פרויקטים</span><span class="rhd"></span></h1>
+  <p class="lead">עבודות נבחרות מהסטודיו. לחצו על פרויקט כדי לראות אותו מקרוב.</p>
+ </div>
+</section>
 </main>
 <section class="pj" aria-label="פרויקטים">
  <div class="ws" id="ws"><div class="ws-track" id="track"></div><div class="prog"><i id="pbar"></i></div></div>
@@ -284,21 +297,22 @@ const ad=(i,big)=>A[i]?(big?A[i][3]:A[i][4]):'';
 const g=document.getElementById('grid');
 g.innerHTML=A.map((a,i)=>`<button class="ad ${a[2]}" data-m="${a[1]}" data-i="${i}"><span class="im"><i class="disc"></i><img alt="${a[0]}" src="${ad(i)}"></span><span class="cap"><span><b>${a[0]}</b><small>${a[1]}</small></span></span></button>`).join('');
 document.getElementById('heroPoster').src=ad(Math.min(9,A.length-1),1);document.getElementById('heroBack').src=ad(Math.min(8,A.length-2),1);
-/* hero: posters rotate through the ads */
-(()=>{const f=document.getElementById('heroPoster'),bk=document.getElementById('heroBack'),n=A.length;if(!f||!bk||n<3||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- let i=Math.min(9,n-1),j=(i-1+n)%n;const E='cubic-bezier(.7,0,.2,1)';
- const pre=k=>{const x=new Image();x.src=ad(k,1)};pre((j-1+n)%n);
- const swap=async()=>{if(document.hidden)return;
-  const nx=(j-1+n)%n;
-  await f.animate([{translate:'0 0',rotate:'0deg',opacity:1},{translate:'70% -8%',rotate:'7deg',opacity:0}],{duration:650,easing:E,fill:'forwards'}).finished;
-  f.src=ad(j,1);
-  const a1=f.animate([{translate:'-34% 14%',scale:'.87',opacity:.6,filter:'brightness(.7)'},{translate:'0 0',scale:'1',opacity:1,filter:'none'}],{duration:800,easing:E});
-  const a0=bk.animate([{opacity:1},{opacity:0}],{duration:250,fill:'forwards'});
-  await a0.finished;bk.src=ad(nx,1);bk.animate([{opacity:0,translate:'-10% 0'},{opacity:1,translate:'0 0'}],{duration:700,easing:E});a0.cancel();
-  await a1.finished;f.getAnimations().forEach(x=>x.cancel());
-  i=j;j=nx;pre((j-1+n)%n)};
- setTimeout(()=>setInterval(swap,3600),2200);
-})();
+/* hero: posters gently roll one under the other */
+window.kRoll=(st,src,n,j,step)=>{if(!st||n<3||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ let fr=st.querySelector('.poster:not(.back)'),bk=st.querySelector('.poster.back');
+ const go=async()=>{if(document.hidden)return;const E='cubic-bezier(.65,0,.35,1)',D=1700;
+  [fr,bk].forEach(p=>{p.style.transformOrigin='0 0';p.style.transition='none'});
+  const a=fr.animate([{translate:'0 0',scale:'1',filter:'brightness(1)',zIndex:2},{zIndex:1,offset:.5},{translate:'-34.8% 17.8%',scale:'.87',filter:'brightness(.7)',zIndex:1}],{duration:D,easing:E,fill:'forwards'});
+  const b=bk.animate([{translate:'0 0',scale:'1',filter:'brightness(.7)',zIndex:1},{zIndex:2,offset:.5},{translate:'40% -20.5%',scale:'1.15',filter:'brightness(1)',zIndex:2}],{duration:D,easing:E,fill:'forwards'});
+  await Promise.all([a.finished,b.finished]);
+  fr.classList.add('back');bk.classList.remove('back');const d=fr.dataset.d;fr.dataset.d=bk.dataset.d;bk.dataset.d=d;
+  a.cancel();b.cancel();[fr,bk]=[bk,fr];
+  j=((j+step)%n+n)%n;const im=new Image();im.src=src(j);try{await im.decode()}catch(e){}
+  const o=bk.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'});await o.finished;bk.src=src(j);
+  await bk.animate([{opacity:0},{opacity:1}],{duration:700,fill:'forwards'}).finished;o.cancel();bk.getAnimations().forEach(x=>x.cancel());
+  requestAnimationFrame(()=>[fr,bk].forEach(p=>p.style.transition=''))};
+ setTimeout(()=>setInterval(go,5200),2600)};
+kRoll(document.querySelector('.hero:not(.phero) .stage'),k=>ad(k,1),A.length,Math.min(8,A.length-2),-1);
 const cnt=()=>{};
 document.querySelectorAll('.strip .btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.strip .btn').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;g.querySelectorAll('.ad').forEach(a=>a.classList.toggle('hide',f!=='all'&&a.dataset.m!==f));cnt()});
 const vis=()=>[...g.querySelectorAll('.ad:not(.hide)')].map(a=>+a.dataset.i);
@@ -379,6 +393,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&b.classList.contains('on'))s
 m.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h&&h[0]==='#'){e.preventDefault();set(false);setTimeout(()=>document.querySelector(h).scrollIntoView({behavior:'smooth'}),60);return}if(a.classList.contains('here')){e.preventDefault();set(false);scrollTo({top:0,behavior:'smooth'})}}));})();</script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script><script>(()=>{
 const W=(D.projects||[]).map(p=>[p.title||'',p.image,p.fit==='חיתוך למסגרת'?'cover':'contain',(p.gallery||[]).map(g=>typeof g==='string'?g:g.image).filter(Boolean),p.desc||'',p.client||'']);
 const tr=document.getElementById('track'),pbar=document.getElementById('pbar');tr.classList.add('k4');
+{const pf=document.getElementById('pjFront'),pb=document.getElementById('pjBack');if(W.length){pf.src=W[0][1];pb.src=W[1%W.length][1];if(window.kRoll)kRoll(pf.parentNode,k=>W[k][1],W.length,1%W.length,1)}}
 tr.innerHTML=W.map(([t,src,fit],i)=>`<article class="col ${fit}${i?'':' on'}" tabindex="0"><img alt="${t}" src="${src}" loading="lazy"><h2>${t}</h2><i class="bar"></i></article>`).join('')+
 `<div class="w-end4"><h2>יש לך<br>משהו לבנות?</h2><a class="go" href="../#kesher">דברו איתי</a></div>`;
 const cs=[...tr.querySelectorAll('.col')],on=x=>cs.forEach(y=>y.classList.toggle('on',y===x));
