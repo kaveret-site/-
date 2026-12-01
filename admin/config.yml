@@ -14,6 +14,14 @@ collections:
         file: content/site.json
         format: json
         fields:
+          - name: contact
+            label: פרטי קשר
+            widget: object
+            collapsed: true
+            fields:
+              - { name: phone, label: טלפון (כמו שיוצג), widget: string, default: "050-000-0000" }
+              - { name: whatsapp, label: "וואטסאפ (מספר עם 972 בלי 0 בהתחלה, למשל 972501234567)", widget: string, default: "972500000000" }
+              - { name: email, label: מייל, widget: string, default: "hello@kaveret.studio" }
           - name: ads
             label: מודעות (גוררים לשינוי הסדר)
             label_singular: מודעה

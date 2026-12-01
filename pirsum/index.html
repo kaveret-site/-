@@ -211,6 +211,31 @@ main{position:relative;z-index:1}
 .bfs .fcap b{color:var(--tx)}
 .bfs .fcap small,.bfs .fcap .ix{color:var(--mu)}
 @media(max-width:700px){.bfs .bcard{width:80vw}.bfs .bdisc{inset:20% 6% 0 20%}}
+
+/* contact panel */
+.k4 .w-end4.ke{position:relative;overflow:hidden;width:min(62vw,1100px);align-items:flex-start;padding:0 6vw;color:#111}
+.ke .ke-t{display:inline-flex;align-items:center;gap:10px;font:800 14px Heebo;letter-spacing:.12em;margin-bottom:18px}
+.ke .ke-t::before{content:"";width:12px;height:12px;border-radius:32.86%;transform:rotate(45deg);background:#111}
+.k4 .ke h2{margin:0 0 14px;position:relative;z-index:1}
+.ke .hol{position:relative;color:transparent;-webkit-text-stroke:2px #111;display:inline-block}
+.ke .hol::after{content:attr(data-t);position:absolute;inset:0;color:#111;-webkit-text-stroke:0;clip-path:inset(0 0 0 100%);transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+.ke:hover .hol::after{clip-path:inset(0)}
+.ke .ke-p{font:500 clamp(16px,1.3vw,20px) Heebo;margin:0 0 28px;position:relative;z-index:1}
+.ke .ke-list{display:flex;flex-direction:column;gap:10px;width:min(480px,100%);position:relative;z-index:1}
+.ke .ke-a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:14px 20px;background:#111;color:#fff;text-decoration:none;border-radius:0 0 0 20px;transition:background .3s,color .3s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.ke .ke-a:nth-child(even){border-radius:0 0 20px 0}
+.ke .ke-a i{width:42px;height:42px;display:grid;place-items:center;border:1.5px solid currentColor;border-radius:0 0 0 12px}
+.ke .ke-a i svg,.ke .ke-a em svg{width:22px;height:22px}
+.ke .ke-a b{display:block;font:800 clamp(17px,1.4vw,21px)/1.2 Heebo;text-align:right}
+.ke .ke-a small{font:500 12px Heebo;letter-spacing:.12em;opacity:.65}
+.ke .ke-a em{display:grid;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.ke .ke-a:hover{background:#fff;color:#111;transform:translateX(-10px)}
+.ke .ke-a:hover em{transform:translateX(-8px)}
+.ke .ke-rh{position:absolute;left:-14vw;bottom:-22vh;width:46vw;aspect-ratio:1;border:2px solid rgba(0,0,0,.13);border-radius:32.86%;transform:rotate(45deg);animation:kerh 40s linear infinite;pointer-events:none}
+.ke .ke-rh.b{left:-4vw;bottom:-8vh;width:24vw;border-color:rgba(0,0,0,.09);animation-duration:28s;animation-direction:reverse}
+@keyframes kerh{to{transform:rotate(405deg)}}
+@media(max-width:700px){.k4 .w-end4.ke{width:auto;padding:56px 20px}.ke .ke-rh{width:90vw;left:-40vw;bottom:-30vw}.ke .ke-rh.b{display:none}}
+@media(prefers-reduced-motion:reduce){.ke .ke-rh{animation:none}}
 </style><script>try{if(sessionStorage.getItem('kmorph')){document.documentElement.classList.add('morphin');sessionStorage.removeItem('kmorph')}}catch(_){}</script>
 <style>
 html.morphin .stage .sun{animation:none}
@@ -482,7 +507,7 @@ const W=(D.projects||[]).map(p=>[p.title||'',p.image,p.fit==='חיתוך למס�
 const tr=document.getElementById('track'),pbar=document.getElementById('pbar');tr.classList.add('k4');
 {const pf=document.getElementById('pjFront'),pb=document.getElementById('pjBack');if(W.length){pf.src=W[0][1];pb.src=W[1%W.length][1];if(window.kStack)kStack(pf.parentNode,k=>W[k][1],W.length,0)}}
 tr.innerHTML=W.map(([t,src,fit],i)=>`<article class="col ${fit}${i?'':' on'}" tabindex="0"><img alt="${t}" src="${src}" loading="lazy"><h2>${t}</h2><i class="bar"></i></article>`).join('')+
-`<div class="w-end4"><h2>יש לך<br>משהו לבנות?</h2><a class="go" href="../#kesher">דברו איתי</a></div>`;
+(()=>{const C=Object.assign({phone:'050-000-0000',whatsapp:'972500000000',email:'hello@kaveret.studio'},D.contact||{});return `<div class="w-end4 ke" id="kesher"><i class="ke-rh"></i><i class="ke-rh b"></i><span class="ke-t">צור קשר</span><h2>יש לך<br>משהו <span class="hol" data-t="לבנות?">לבנות?</span></h2><p class="ke-p">ספרו לי מה אתם צריכים, ונבנה את זה יחד.</p><div class="ke-list"><a class="ke-a" href="https://wa.me/${C.whatsapp}" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19L4 20z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 9.5c.3 2 2.2 4.1 4.6 4.6l1-1.2 1.8.9c-.2 1-1 1.7-2 1.7C11 15.5 8.5 13 8.5 10c0-1 .7-1.8 1.7-2l.9 1.8z" fill="currentColor"/></svg></i><span><b>וואטסאפ</b><small>הכי מהיר</small></span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></a><a class="ke-a" href="tel:${C.phone.replace(/[^0-9+]/g,'')}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.3a10 10 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></i><span><b>${C.phone}</b><small>טלפון</small></span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></a><a class="ke-a" href="mailto:${C.email}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6.5l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></i><span><b dir="ltr">${C.email}</b><small>מייל</small></span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></a></div></div>`})();
 const cs=[...tr.querySelectorAll('.col')],on=x=>cs.forEach(y=>y.classList.toggle('on',y===x));
 let hov=null,auto=0;
 cs.forEach(x=>{x.addEventListener('mouseenter',()=>{hov=x;on(x)});x.addEventListener('mouseleave',()=>{hov=null;on(cs[auto])});x.addEventListener('click',()=>{on(x)});x.addEventListener('focus',()=>on(x))});
