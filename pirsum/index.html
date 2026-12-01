@@ -117,6 +117,37 @@ main{position:relative;z-index:1}
 .k4 .w-end4 .go{display:inline-block;font:700 15px Heebo;text-decoration:none;border-radius:9px;padding:8px 22px;background:#111;color:#fff;transition:background .2s,color .2s}
 .k4 .w-end4 .go:hover{background:#fff;color:#111}
 @media(max-width:700px){.pj .ws-track.k4{display:flex;flex-direction:column;padding:16px;height:auto}.k4 .col{width:100%;height:16vh;transition:height .7s cubic-bezier(.2,.8,.2,1)}.k4 .col.on{width:100%;height:62vh}.k4 .col h2{writing-mode:horizontal-tb;transform:none}.k4 .w-end4{width:auto;height:auto;margin:16px -16px -16px;padding:48px 20px}}
+.k4 .col{cursor:pointer}
+.k4 .col.on::after{content:"לצפייה בפרויקט";position:absolute;left:clamp(14px,1.6vw,24px);bottom:clamp(14px,1.6vw,24px);font:800 13px Heebo;background:#111;color:#fff;padding:7px 14px;border-radius:0 0 0 12px;opacity:0;transform:translateY(8px);transition:opacity .4s .3s,transform .4s .3s;z-index:1}
+.k4 .col.on::after{opacity:1;transform:none}
+.ppon{overflow:hidden}
+.pp{position:fixed;inset:0;z-index:90;background:#151515;color:#f1ede4;overflow-y:auto;overscroll-behavior:contain;cursor:auto}
+.pp *{cursor:auto}.pp a,.pp button{cursor:pointer}
+.ppx{position:fixed;top:20px;left:20px;z-index:2;width:50px;height:50px;border-radius:0 0 0 18px;background:var(--y);border:0;color:#111;display:grid;place-items:center;transition:transform .3s}
+.ppx:hover{transform:rotate(90deg)}
+.ppin{max-width:1300px;margin:auto;padding:clamp(80px,9vw,130px) 5vw 80px}
+.pph{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:10px 28px;margin-bottom:clamp(30px,4vw,60px)}
+.ppk{grid-column:1/-1;font:600 13px Heebo;letter-spacing:.24em;color:#8a877f}
+.pph h1{margin:0;font:900 clamp(48px,8vw,130px)/.95 Heebo}
+.ppbar{display:block;width:clamp(80px,9vw,150px);height:10px;background:var(--y);margin-bottom:.9em}
+.pph p{grid-column:1/-1;max-width:560px;color:#b8b4ab;margin:8px 0 0;font-size:17px}
+.pph p.ppd{color:#5f5c56;font-style:italic}
+.pphero{margin:0 0 clamp(14px,1.6vw,22px);background:#202020;border-radius:0 0 0 clamp(50px,8vw,140px);overflow:hidden;display:flex;justify-content:center;padding:clamp(16px,2vw,30px)}
+.pphero img{display:block;max-width:100%;max-height:80vh;object-fit:contain}
+.ppg{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,1.6vw,22px)}
+.ppg figure{margin:0;background:#202020;aspect-ratio:4/5;overflow:hidden}
+.ppg figure.w{grid-column:1/-1;aspect-ratio:16/9}
+.ppg figure:nth-child(3n+2){border-radius:0 0 clamp(40px,5vw,90px) 0}
+.ppg figure:nth-child(3n){border-radius:0 0 0 clamp(40px,5vw,90px)}
+.ppg img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.ppg figure:hover img{transform:scale(1.04)}
+.ppnext{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:clamp(40px,6vw,90px);padding-top:28px;border-top:1px solid #333;color:#8a877f;text-decoration:none;font:500 16px Heebo}
+.ppnext b{font:900 clamp(30px,4vw,60px)/1 Heebo;color:#f1ede4;transition:color .3s}
+.ppnext:hover b{color:var(--y)}
+.pp.in .pph>*,.pp.in .pphero,.pp.in .ppg figure{animation:ppup .9s cubic-bezier(.2,.8,.2,1) both}
+.pp.in .pph h1{animation-delay:.25s}.pp.in .ppbar{animation-delay:.35s}.pp.in .pph p{animation-delay:.4s}.pp.in .pphero{animation-delay:.45s}.pp.in .ppg figure{animation-delay:.55s}
+@keyframes ppup{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@media(max-width:700px){.ppx{top:12px;left:12px}.ppg{grid-template-columns:1fr}.ppg figure{aspect-ratio:4/5}}
 </style><script>try{if(sessionStorage.getItem('kmorph')){document.documentElement.classList.add('morphin');sessionStorage.removeItem('kmorph')}}catch(_){}</script>
 <style>
 html.morphin .stage .sun{animation:none}
@@ -331,13 +362,31 @@ const set=o=>{b.classList.toggle('on',o);b.setAttribute('aria-expanded',o);docum
 b.addEventListener('click',()=>set(!b.classList.contains('on')));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&b.classList.contains('on'))set(false)});
 m.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h&&h[0]==='#'){e.preventDefault();set(false);setTimeout(()=>document.querySelector(h).scrollIntoView({behavior:'smooth'}),60);return}if(a.classList.contains('here')){e.preventDefault();set(false);scrollTo({top:0,behavior:'smooth'})}}));})();</script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script><script>(()=>{
-const W=(D.projects||[]).map(p=>[p.title||'',p.image,p.fit==='חיתוך למסגרת'?'cover':'contain']);
+const W=(D.projects||[]).map(p=>[p.title||'',p.image,p.fit==='חיתוך למסגרת'?'cover':'contain',(p.gallery||[]).map(g=>typeof g==='string'?g:g.image).filter(Boolean),p.desc||'',p.client||'']);
 const tr=document.getElementById('track'),pbar=document.getElementById('pbar');tr.classList.add('k4');
 tr.innerHTML=W.map(([t,src,fit],i)=>`<article class="col ${fit}${i?'':' on'}" tabindex="0"><img alt="${t}" src="${src}" loading="lazy"><h2>${t}</h2><i class="bar"></i></article>`).join('')+
 `<div class="w-end4"><h2>יש לך<br>משהו לבנות?</h2><a class="go" href="../#kesher">דברו איתי</a></div>`;
 const cs=[...tr.querySelectorAll('.col')],on=x=>cs.forEach(y=>y.classList.toggle('on',y===x));
 let hov=null,auto=0;
 cs.forEach(x=>{x.addEventListener('mouseenter',()=>{hov=x;on(x)});x.addEventListener('mouseleave',()=>{hov=null;on(cs[auto])});x.addEventListener('click',()=>{on(x)});x.addEventListener('focus',()=>on(x))});
+const pn=document.createElement('div');pn.className='pp';pn.hidden=true;pn.setAttribute('role','dialog');pn.setAttribute('aria-modal','true');
+pn.innerHTML='<button class="ppx" aria-label="סגירה"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="ppin"></div>';
+document.body.appendChild(pn);
+const ppE='cubic-bezier(.7,0,.2,1)';let ppFrom=null,ppBusy=false;
+const ph=i=>{const o=W.filter((_,j)=>j!==i).map(w=>w[1]),n=(typeof A!=='undefined'?A.length:0),a=[];for(let k=0;k<4&&n;k++)a.push(ad((i*3+k*2)%n,1));return [a[0],...o,...a.slice(1)].filter(Boolean)};
+const rc=el=>{const r=el.getBoundingClientRect();return `inset(${Math.max(0,r.top)}px ${Math.max(0,innerWidth-r.right)}px ${Math.max(0,innerHeight-r.bottom)}px ${Math.max(0,r.left)}px round 0 0 0 60px)`};
+function fill(i){const w=W[i],t=w[0],src=w[1],gal=(w[3]&&w[3].length)?w[3]:ph(i),desc=w[4]||'',cl=w[5]||'';
+ pn.querySelector('.ppin').innerHTML=`<header class="pph"><span class="ppk">פרויקט ${String(i+1).padStart(2,'0')}${cl?' · '+cl:''}</span><h1>${t}</h1><i class="ppbar"></i><p class="${desc?'':'ppd'}">${desc||'כאן יופיע תיאור קצר של הפרויקט.'}</p></header><figure class="pphero"><img src="${src}" alt="${t}"></figure><div class="ppg">${gal.map((s,k)=>`<figure class="${k%3===0?'w':''}"><img src="${s}" loading="lazy" alt=""></figure>`).join('')}</div><a class="ppnext" href="#" data-n="${(i+1)%W.length}"><span>הפרויקט הבא</span><b>${W[(i+1)%W.length][0]}</b></a>`;
+ pn.scrollTop=0;pn.classList.remove('in');void pn.offsetWidth;pn.classList.add('in');
+ pn.querySelector('.ppnext').onclick=e=>{e.preventDefault();ppFrom=cs[+e.currentTarget.dataset.n]||ppFrom;fill(+e.currentTarget.dataset.n)}}
+async function openP(i,from){if(ppBusy)return;ppBusy=true;ppFrom=from;fill(i);pn.hidden=false;document.documentElement.classList.add('ppon');
+ await pn.animate([{clipPath:rc(from)},{clipPath:'inset(0 0 0 0 round 0 0 0 0px)'}],{duration:850,easing:ppE}).finished;ppBusy=false;pn.querySelector('.ppx').focus({preventScroll:true})}
+async function closeP(){if(ppBusy||pn.hidden)return;ppBusy=true;
+ await pn.animate([{clipPath:'inset(0 0 0 0 round 0 0 0 0px)'},{clipPath:ppFrom?rc(ppFrom):'inset(50% 50% 50% 50%)'}],{duration:650,easing:ppE,fill:'forwards'}).finished;
+ pn.hidden=true;pn.getAnimations().forEach(a=>a.cancel());document.documentElement.classList.remove('ppon');ppBusy=false}
+pn.querySelector('.ppx').onclick=closeP;addEventListener('keydown',e=>{if(e.key==='Escape')closeP()});
+const canHover=matchMedia('(hover:hover)').matches;
+cs.forEach((x,i)=>x.addEventListener('click',e=>{e.stopImmediatePropagation();if(canHover||x.classList.contains('on'))openP(i,x);else on(x)},true));
 if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
  ScrollTrigger.matchMedia({'(min-width:701px) and (prefers-reduced-motion:no-preference)':()=>{
   const dist=()=>tr.scrollWidth-innerWidth,endW=()=>tr.querySelector('.w-end4').offsetWidth+innerWidth*.04,n=cs.length;

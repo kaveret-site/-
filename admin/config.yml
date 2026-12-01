@@ -34,6 +34,9 @@ collections:
               - { name: title, label: שם הפרויקט, widget: string }
               - { name: image, label: תמונה ראשית, widget: image }
               - { name: fit, label: הצגת התמונה, widget: select, options: [תמונה שלמה, חיתוך למסגרת], default: תמונה שלמה }
+              - { name: client, label: לקוח, widget: string, required: false }
+              - { name: desc, label: תיאור קצר, widget: text, required: false }
+              - { name: gallery, label: תמונות נוספות (גוררים לשינוי הסדר), widget: list, required: false, field: { name: image, label: תמונה, widget: image } }
           - name: logos
             label: לוגואים של לקוחות
             label_singular: לוגו
