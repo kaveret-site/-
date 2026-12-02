@@ -21,7 +21,7 @@ collections:
             widget: object
             collapsed: true
             fields:
-              - { name: phone, label: טלפון (כמו שיוצג), widget: string, default: "053-316-6800" }
+              - { name: phone, label: טלפון (כמו שיוצג), widget: string, default: "0533-166-800" }
               - { name: whatsapp, label: "וואטסאפ (מספר עם 972 בלי 0 בהתחלה, למשל 972501234567)", widget: string, default: "972533166800" }
               - { name: email, label: מייל, widget: string, default: "hello@kaveret.studio" }
           - name: ads
