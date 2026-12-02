@@ -14,7 +14,7 @@ const page = (status, content) => `<!doctype html><html><body><script>
 function auth(url, env) {
   const state = crypto.randomUUID();
   const gh = new URL('https://github.com/login/oauth/authorize');
-  gh.searchParams.set('client_id', env.GITHUB_CLIENT_ID);
+  gh.searchParams.set('client_id', String(env.GITHUB_CLIENT_ID||'').trim());
   gh.searchParams.set('redirect_uri', `${url.origin}/api/callback`);
   gh.searchParams.set('scope', 'repo,user');
   gh.searchParams.set('state', state);
@@ -36,7 +36,7 @@ async function callback(request, url, env) {
   const r = await fetch('https://github.com/login/oauth/access_token', {
     method: 'POST',
     headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'User-Agent': 'decap-cms-auth' },
-    body: JSON.stringify({ client_id: env.GITHUB_CLIENT_ID, client_secret: env.GITHUB_CLIENT_SECRET, code }),
+    body: JSON.stringify({ client_id: String(env.GITHUB_CLIENT_ID||'').trim(), client_secret: String(env.GITHUB_CLIENT_SECRET||'').trim(), code }),
   });
   const data = await r.json();
   if (!data.access_token) return html('error', { message: data.error_description || 'GitHub login failed.' });
