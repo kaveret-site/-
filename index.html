@@ -1421,7 +1421,7 @@ function morphTo(href){if(morphing)return;morphing=true;
  let r=k&&k.querySelector('.wl[data-k="k"]').getBoundingClientRect();
  if(!r||r.bottom<0||r.top>innerHeight){const s=Math.min(innerWidth,innerHeight)*.12;r={left:innerWidth/2-s/2,top:innerHeight/2-s/2,width:s,height:s}}
  const dark=document.createElement('div'),m=document.createElement('div');
- dark.style.cssText='position:fixed;inset:0;background:#1b1b1b;z-index:998;opacity:0';
+ dark.style.cssText='position:fixed;inset:0;background:#222;z-index:998;opacity:0';
  m.style.cssText=`position:fixed;z-index:999;background:#F3DC45;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:0 0 38% 0`;
  document.body.append(dark,m);
  try{sessionStorage.setItem('kmorph','1')}catch(_){}
