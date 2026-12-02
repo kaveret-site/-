@@ -1345,26 +1345,27 @@ document.querySelectorAll('.cv svg').forEach((sv,si)=>{
  const pour=(list,done)=>{
   list.forEach(o=>{o.busy=1;margins(o)});
   if(calm){list.forEach(o=>{paint(o,true);o.on=1;o.busy=0});done&&done();return}
-  const D=2000,FALL=0,T0=performance.now();
+  const D=2600,FALL=0,T0=performance.now();
   const items=list.map((o,i)=>{const bb=o.bb,cx=bb.x+bb.width*.5,bot=bb.y+bb.height+1,top=bb.y-2.5;
    const liq=mk('path',{fill:YEL});pool.appendChild(liq);
    const st=mk('rect',{});
-   return {o,bb,cx,bot,top,liq,st,delay:i*260}});
+   return {o,bb,cx,bot,top,liq,st,delay:0}});
+  const gT=Math.min(...items.map(t=>t.top)),gB=Math.max(...items.map(t=>t.bot)),gX0=-50,gX1=300;
   const ez=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
   const frame=now=>{let all=1;
    items.forEach(it=>{const e=now-T0-it.delay;if(e<0){all=0;return}
     const p=Math.min(1,e/D);if(p<1)all=0;
     // stream: falls in, then thins and lifts away near the end
     const fallP=1,fillP=Math.max(0,Math.min(1,(e-FALL*.6)/(D-FALL)));
-    const lvl=it.bot-(it.bot-it.top)*ez(fillP);
+    const lvl=gT+(gB-gT)*ez(fillP);
     const sTop=p>.82?skyY+(lvl-skyY)*((p-.82)/.18):skyY,sBot=skyY+(lvl-skyY)*fallP;
     const w=p>.82?1.8*(1-(p-.82)/.18)+.3:1.8;
     it.st.setAttribute('x',(it.cx-w/2).toFixed(2));it.st.setAttribute('width',w.toFixed(2));
     it.st.setAttribute('y',sTop.toFixed(2));it.st.setAttribute('height',Math.max(0,sBot-sTop).toFixed(2));
     // liquid surface with a soft moving wave + a bump where the stream lands
-    if(fallP>=1){const x0=it.bb.x-2,x1=it.bb.x+it.bb.width+2,amp=1.1*(1-fillP*.7),ph=e/260;let d=`M${x0} ${it.bot+2}`;
+    if(fallP>=1){const x0=gX0,x1=gX1,amp=1.1*(1-fillP*.7),ph=e/260;let d=`M${x0} ${gT-4}`;
      for(let x=x0;x<=x1+.01;x+=1){const dx=x-it.cx,bump=0;d+=`L${x.toFixed(2)} ${(lvl+Math.sin(x*.55+ph)*amp+bump).toFixed(2)}`}
-     d+=`L${x1} ${it.bot+2}Z`;it.liq.setAttribute('d',d)}
+     d+=`L${x1} ${gT-4}Z`;it.liq.setAttribute('d',d)}
    });
    if(!all)return requestAnimationFrame(frame);
    list.forEach(o=>paint(o,true));
