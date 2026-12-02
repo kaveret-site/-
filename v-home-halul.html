@@ -252,7 +252,7 @@ footer small{grid-column:1/-1;color:var(--muted);font-size:14px;border-top:1px s
 .hrh.b{right:-10vw;top:-18vh;width:30vw;animation-duration:30s;animation-direction:reverse;border-color:rgba(255,255,255,.06)}
 @keyframes hrhA{from{transform:rotate(45deg)}to{transform:rotate(405deg)}}
 @media(prefers-reduced-motion:reduce){.hrh{animation:none;transform:rotate(45deg)}}
-</style>
+.hrh{display:none!important}#top footer#kesher{display:none!important}@media(max-width:700px){.kfoot2{flex-direction:column;align-items:flex-start;gap:8px;padding:14px 6vw 18px}.kfoot2 .c{flex-wrap:wrap;gap:6px 18px}.kfoot2 a{white-space:nowrap}}.cv svg:not(.olc) [fill="rgb(100%, 100%, 100%)"],.cv svg:not(.olc) [fill="#fff"]{fill:transparent!important}.cv svg:not(.olc) [stroke="rgb(100%, 100%, 100%)"]{stroke:transparent!important}.cv svg:not(.olc) path[fill="#222"]{stroke:none!important;fill:transparent!important}.cv svg:not(.olc) .wl{stroke:none!important}.cv svg:not(.olc) .wb,.cv svg:not(.olc) .hf{fill:transparent!important}.cv svg.olc path[fill="#222"]{fill:#fff!important;stroke:none!important}.cv svg.olc .wl{fill:#fff!important;stroke:none!important}.cv svg.olc .wb{fill:#000!important}.cv svg.olc .hf{display:none!important}.cv svg.olc{position:absolute;pointer-events:none;filter:url(#olfx);z-index:0}.cv>svg:not(.olc){position:relative;z-index:1}</style>
 </head>
 <body><div class="mcover" id="mcover" hidden></div><button class="kbtn" id="kbtn" aria-label="תפריט" aria-expanded="false" aria-controls="kmenu"><i></i><i></i><i></i></button><nav class="kmenu" id="kmenu" aria-label="ניווט ראשי" hidden><div class="kpad"></div><ul><li><a href="./" aria-current="page" class="here">בית</a></li><li><a href="pirsum/">פרסום</a></li><li><a href="mitug/">מיתוג</a></li><li><a href="pirsum/#proyektim">פרויקטים</a></li><li><a href="#gisha">אודות</a></li></ul><a class="kcall" href="pirsum/#kesher">דברו איתי</a></nav>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1454,10 +1454,24 @@ const set=o=>{b.classList.toggle('on',o);b.setAttribute('aria-expanded',o);docum
  if(o){m.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('open')))}else{m.classList.remove('open');setTimeout(()=>{if(!m.classList.contains('open'))m.hidden=true},800)}};
 b.addEventListener('click',()=>set(!b.classList.contains('on')));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&b.classList.contains('on'))set(false)});
-m.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h&&h[0]==='#'){e.preventDefault();set(false);setTimeout(()=>document.querySelector(h).scrollIntoView({behavior:'smooth'}),60);return}if(a.classList.contains('here')){e.preventDefault();set(false);scrollTo({top:0,behavior:'smooth'})}}));})();</script><script>(function(){var L=['מי אמר','שחלול','זה ריק?'],NS='http://www.w3.org/2000/svg';
+m.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h&&h[0]==='#'){e.preventDefault();set(false);setTimeout(()=>document.querySelector(h).scrollIntoView({behavior:'smooth'}),60);return}if(a.classList.contains('here')){e.preventDefault();set(false);scrollTo({top:0,behavior:'smooth'})}}));})();</script><script>(function(){var L=['מי אמר','שקו','זה לא מספיק?'],NS='http://www.w3.org/2000/svg';
 document.querySelectorAll('.cv svg').forEach(function(sv){var gs=[].slice.call(sv.querySelectorAll('g[fill="#222"]')).filter(function(g){return !g.closest('defs')&&!g.classList.contains('lt')});if(!gs.length)return;
 gs=gs.filter(function(g){var b=g.getBBox();return b.width>0&&b.y>20});if(!gs.length)return;var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;gs.forEach(function(g){var b=g.getBBox();if(!b.width)return;x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.width);y1=Math.max(y1,b.y+b.height)});
 if(x1<x0)return;gs.forEach(function(g){g.style.display='none'});var lh=(y1-y0)/3,fs=lh*.62,par=gs[0].parentNode;
 L.forEach(function(t,i){var e=document.createElementNS(NS,'text');e.setAttribute('x',x1);e.setAttribute('y',y0+lh*i+lh*.47);e.setAttribute('text-anchor','start');e.setAttribute('direction','rtl');e.setAttribute('font-family','Heebo, sans-serif');e.setAttribute('font-weight','400');e.setAttribute('font-size',fs.toFixed(2));e.setAttribute('fill','#f2f0ea');e.textContent=t;par.appendChild(e)})});
-var s=document.getElementById('cover');s&&s.setAttribute('aria-label','עמוד השער: כוורת. מי אמר שחלול זה ריק?')})();</script></body>
+var s=document.getElementById('cover');s&&s.setAttribute('aria-label','עמוד השער: כוורת. מי אמר שקו זה לא מספיק?')})();</script><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="olfx" color-interpolation-filters="sRGB"><feColorMatrix type="luminanceToAlpha" result="a"/><feComponentTransfer in="a" result="b"><feFuncA type="discrete" tableValues="0 0 0 1"/></feComponentTransfer><feMorphology in="b" operator="erode" radius="1" result="e"/><feComposite in="b" in2="e" operator="out" result="r"/><feFlood flood-color="#f2f0ea" flood-opacity=".6"/><feComposite in2="r" operator="in"/></filter></svg>
+<script>(function(){var pairs=[];
+document.querySelectorAll('.cv svg').forEach(function(sv){if(sv.classList.contains('olc'))return;
+ var c=sv.cloneNode(true);c.classList.add('olc');c.removeAttribute('aria-label');
+ c.querySelectorAll('.lt,.fall,text,[data-hl]').forEach(function(x){x.remove()});
+ [].slice.call(c.querySelectorAll('g[fill="#222"]')).forEach(function(g){if(!g.closest('defs'))g.remove()});
+ c.querySelectorAll('[data-k]').forEach(function(x){if(!x.classList.contains('wb')&&!x.classList.contains('hf')){x.style.cssText='fill:#fff;stroke:none'}x.removeAttribute('data-k')});
+ c.querySelectorAll('path[fill="#222"]').forEach(function(x){if(!x.closest('defs,clipPath')){x.style.cssText='fill:#fff;stroke:none'}});
+ 
+ c.querySelectorAll('[fill="rgb(100%, 100%, 100%)"],[fill="#fff"]').forEach(function(x){if(!x.closest('defs,clipPath')&&!x.style.fill)x.style.fill='#000'});
+ c.querySelectorAll('[id]').forEach(function(x){var o=x.id,n=o+'-ol';x.id=n;c.querySelectorAll('[clip-path="url(#'+o+')"]').forEach(function(y){y.setAttribute('clip-path','url(#'+n+')')});c.querySelectorAll('[mask="url(#'+o+')"]').forEach(function(y){y.setAttribute('mask','url(#'+n+')')});c.querySelectorAll('use').forEach(function(y){['href','xlink:href'].forEach(function(a){if(y.getAttribute(a)==='#'+o)y.setAttribute(a,'#'+n)})})});c.style.background='#000';c.style.mixBlendMode='normal';
+ sv.after(c);c.style.boxSizing='border-box';pairs.push([sv,c]);});
+var pos=function(){pairs.forEach(function(p){var s=p[0],c=p[1],r=s.getBoundingClientRect(),q=s.parentNode.getBoundingClientRect();c.style.left=(r.left-q.left)+'px';c.style.top=(r.top-q.top)+'px';c.style.width=r.width+'px';c.style.height=r.height+'px'})};
+pos();addEventListener('resize',pos);addEventListener('load',pos);
+})();</script></body>
 </html>
