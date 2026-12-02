@@ -1,0 +1,9 @@
+.git
+.github
+worker
+functions
+wrangler.jsonc
+netlify.toml
+README.md
+node_modules
+.wrangler

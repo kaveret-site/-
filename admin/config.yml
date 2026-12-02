@@ -2,7 +2,7 @@ backend:
   name: github
   repo: kaveret-site/-
   branch: main
-  base_url: https://kaveret-studio.pages.dev
+  base_url: https://kaveret-studio.3176897.workers.dev
   auth_endpoint: api/auth
 locale: he
 media_folder: uploads
