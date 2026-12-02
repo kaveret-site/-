@@ -6,7 +6,7 @@
   },
   "ads": [
     {
-      "title": "מזרנים מעל כל סטנדרט",
+      "title": "עומד בכל סטנדרט",
       "client": "מרקוס רהיטים",
       "size": "גדול",
       "image": "/pirsum/img/01.jpg",
@@ -28,7 +28,7 @@
     },
     {
       "title": "שרות סליחות",
-      "client": "מתנסים",
+      "client": "מתנס ראשון לציון",
       "size": "רגיל",
       "image": "/pirsum/img/14.jpg",
       "thumb": "/pirsum/img/14s.jpg"
@@ -91,7 +91,7 @@
     },
     {
       "title": "טעם של עוד",
-      "client": "שרה לוי אירועים",
+      "client": "שרה לוי ",
       "size": "רגיל",
       "image": "/pirsum/img/12.jpg",
       "thumb": "/pirsum/img/12s.jpg"
