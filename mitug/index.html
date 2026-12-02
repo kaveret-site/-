@@ -229,7 +229,7 @@ main{position:relative;z-index:1}
 .pph .ppbar{width:auto;justify-self:stretch}
 
 .hpill,.kcall{border-radius:0 0 0 12px!important}
-.ppk{display:none!important}</style><script>try{if(sessionStorage.getItem('kmorph')){document.documentElement.classList.add('morphin');sessionStorage.removeItem('kmorph')}}catch(_){}</script>
+.ppk{display:none!important}.bfs .fcap::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 260px at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.14),transparent 100%);opacity:0;transition:opacity .3s}.bfs .fcap:hover::before{opacity:1}</style><script>try{if(sessionStorage.getItem('kmorph')){document.documentElement.classList.add('morphin');sessionStorage.removeItem('kmorph')}}catch(_){}</script>
 <style>
 html.morphin .stage .sun{animation:none}
 html.morphin .split .ch{animation-delay:calc(var(--dl,0s) + .55s)!important}
@@ -503,4 +503,4 @@ const set=o=>{b.classList.toggle('on',o);b.setAttribute('aria-expanded',o);docum
  if(o){m.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('open')))}else{m.classList.remove('open');setTimeout(()=>{if(!m.classList.contains('open'))m.hidden=true},800)}};
 b.addEventListener('click',()=>set(!b.classList.contains('on')));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&b.classList.contains('on'))set(false)});
-m.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h&&h[0]==='#'){e.preventDefault();set(false);setTimeout(()=>document.querySelector(h).scrollIntoView({behavior:'smooth'}),60);return}if(a.classList.contains('here')){e.preventDefault();set(false);scrollTo({top:0,behavior:'smooth'})}}));})();</script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script></body></html>
+m.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h&&h[0]==='#'){e.preventDefault();set(false);setTimeout(()=>document.querySelector(h).scrollIntoView({behavior:'smooth'}),60);return}if(a.classList.contains('here')){e.preventDefault();set(false);scrollTo({top:0,behavior:'smooth'})}}));})();</script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script><script>document.addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.closest('.bfs .bp');if(!c)return;const f=c.querySelector('.fcap');if(!f)return;const r=f.getBoundingClientRect();f.style.setProperty('--gx',(e.clientX-r.left)+'px');f.style.setProperty('--gy',(e.clientY-r.top)+'px')});</script></body></html>
