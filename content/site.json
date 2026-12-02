@@ -13,8 +13,8 @@
       "thumb": "/pirsum/img/01s.jpg"
     },
     {
-      "title": "שמחה פורשת ערך",
-      "client": "שרה לוי אירועים",
+      "title": "כשחוויה פוגשת ערך",
+      "client": "שרה לוי ",
       "size": "רגיל",
       "image": "/pirsum/img/02.jpg",
       "thumb": "/pirsum/img/02s.jpg"
@@ -25,6 +25,13 @@
       "size": "רגיל",
       "image": "/pirsum/img/03.jpg",
       "thumb": "/pirsum/img/03s.jpg"
+    },
+    {
+      "title": "שרות סליחות",
+      "client": "מתנסים",
+      "size": "רגיל",
+      "image": "/pirsum/img/14.jpg",
+      "thumb": "/pirsum/img/14s.jpg"
     },
     {
       "title": "הצעה משתלמת",
@@ -62,7 +69,7 @@
       "thumb": "/pirsum/img/08s.jpg"
     },
     {
-      "title": "שנה טובה ומתוקה",
+      "title": "שנה טובה ",
       "client": "מרקוס רהיטים",
       "size": "רגיל",
       "image": "/pirsum/img/09.jpg",
@@ -90,18 +97,43 @@
       "thumb": "/pirsum/img/12s.jpg"
     },
     {
-      "title": "פרסום קורס",
-      "client": "נוספים",
+      "title": "סדנת ההיפופרסיבית",
+      "client": "שרה קרויזר",
       "size": "רגיל",
       "image": "/pirsum/img/13.jpg",
       "thumb": "/pirsum/img/13s.jpg"
+    }
+  ],
+  "branding": [
+    {
+      "title": "מרקוס רהיטים",
+      "client": "מרקוס רהיטים",
+      "image": "/pirsum/logo/markus.png",
+      "color": "#3b3430"
     },
     {
-      "title": "שירות סליחות",
-      "client": "נוספים",
-      "size": "רגיל",
-      "image": "/pirsum/img/14.jpg",
-      "thumb": "/pirsum/img/14s.jpg"
+      "title": "PRO מימון",
+      "client": "PRO מימון",
+      "image": "/pirsum/logo/pro.png",
+      "color": "#464442"
+    },
+    {
+      "title": "שרה לוי",
+      "client": "שרה לוי",
+      "image": "/pirsum/logo/sara.png",
+      "color": "#be4e68"
+    },
+    {
+      "title": "שרה קרויזר",
+      "client": "שרה קרויזר",
+      "image": "/pirsum/logo/kreuzer.png",
+      "color": "#c82d3a"
+    },
+    {
+      "title": "מעבל",
+      "client": "מעבל",
+      "image": "/pirsum/logo/maabal.png",
+      "color": "#574238"
     }
   ],
   "projects": [
@@ -124,8 +156,8 @@
       "fit": "חיתוך למסגרת",
       "gallery": [
         "/pirsum/pj/ec-1.jpg",
-        "/pirsum/pj/ec-2.jpg",
         "/pirsum/pj/ec-3.jpg",
+        "/pirsum/pj/ec-2.jpg",
         "/pirsum/pj/ec-4.jpg",
         "/pirsum/pj/ec-5.jpg",
         "/pirsum/pj/ec-6.jpg"
@@ -172,38 +204,6 @@
     {
       "name": "מעבל",
       "image": "/pirsum/logo/maabal.png"
-    }
-  ],
-  "branding": [
-    {
-      "title": "מרקוס רהיטים",
-      "client": "מרקוס רהיטים",
-      "image": "/pirsum/logo/markus.png",
-      "color": "#3b3430"
-    },
-    {
-      "title": "PRO מימון",
-      "client": "PRO מימון",
-      "image": "/pirsum/logo/pro.png",
-      "color": "#464442"
-    },
-    {
-      "title": "שרה לוי",
-      "client": "שרה לוי",
-      "image": "/pirsum/logo/sara.png",
-      "color": "#be4e68"
-    },
-    {
-      "title": "שרה קרויזר",
-      "client": "שרה קרויזר",
-      "image": "/pirsum/logo/kreuzer.png",
-      "color": "#c82d3a"
-    },
-    {
-      "title": "מעבל",
-      "client": "מעבל",
-      "image": "/pirsum/logo/maabal.png",
-      "color": "#574238"
     }
   ]
 }
