@@ -110,24 +110,12 @@
       "image": "/pirsum/pj/p1.jpg",
       "fit": "חיתוך למסגרת",
       "gallery": [
-        {
-          "image": "/pirsum/pj/bm-1.jpg"
-        },
-        {
-          "image": "/pirsum/pj/bm-2.jpg"
-        },
-        {
-          "image": "/pirsum/pj/bm-3.jpg"
-        },
-        {
-          "image": "/pirsum/pj/bm-4.jpg"
-        },
-        {
-          "image": "/pirsum/pj/bm-5.jpg"
-        },
-        {
-          "image": "/pirsum/pj/bm-6.jpg"
-        }
+        "/pirsum/pj/bm-1.jpg",
+        "/pirsum/pj/bm-2.jpg",
+        "/pirsum/pj/bm-3.jpg",
+        "/pirsum/pj/bm-4.jpg",
+        "/pirsum/pj/bm-5.jpg",
+        "/pirsum/pj/bm-6.jpg"
       ]
     },
     {
@@ -135,24 +123,12 @@
       "image": "/pirsum/pj/p2.jpg",
       "fit": "חיתוך למסגרת",
       "gallery": [
-        {
-          "image": "/pirsum/pj/ec-1.jpg"
-        },
-        {
-          "image": "/pirsum/pj/ec-2.jpg"
-        },
-        {
-          "image": "/pirsum/pj/ec-3.jpg"
-        },
-        {
-          "image": "/pirsum/pj/ec-4.jpg"
-        },
-        {
-          "image": "/pirsum/pj/ec-5.jpg"
-        },
-        {
-          "image": "/pirsum/pj/ec-6.jpg"
-        }
+        "/pirsum/pj/ec-1.jpg",
+        "/pirsum/pj/ec-2.jpg",
+        "/pirsum/pj/ec-3.jpg",
+        "/pirsum/pj/ec-4.jpg",
+        "/pirsum/pj/ec-5.jpg",
+        "/pirsum/pj/ec-6.jpg"
       ]
     },
     {
