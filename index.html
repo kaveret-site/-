@@ -1447,7 +1447,7 @@ addEventListener('touchmove',e=>{if(ty!==null&&ty-e.touches[0].clientY>30)tryGo(
 addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' ','Spacebar'].includes(e.key))tryGo(e)});
 addEventListener('pageshow',e=>{if(e.persisted)document.querySelectorAll('body>div[style*="z-index:99"]').forEach(x=>x.remove())});
 </script>
-<footer class="kfoot2"><span>אפיון, עיצוב ופיתוח: סטודיו כוורת © 2026</span><span class="c"><a href="tel:0533166800">0533-166-800</a><a href="mailto:hello@kaveret.studio">hello@kaveret.studio</a></span></footer><script>(()=>{const b=document.getElementById('kbtn'),m=document.getElementById('kmenu');
+<footer class="kfoot2"><span>אפיון, עיצוב ופיתוח: סטודיו כוורת © 2026</span><span class="c"><a href="tel:0533166800">0533-166-800</a><a class="em" data-u="3176897" data-d="gmail.com"></a><script>document.querySelectorAll("a.em").forEach(function(a){var e=a.dataset.u+String.fromCharCode(64)+a.dataset.d;a.href="mailto:"+e;a.textContent=e})</script></span></footer><script>(()=>{const b=document.getElementById('kbtn'),m=document.getElementById('kmenu');
 const set=o=>{b.classList.toggle('on',o);b.setAttribute('aria-expanded',o);document.documentElement.classList.toggle('kopen',o);
  if(o){m.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('open')))}else{m.classList.remove('open');setTimeout(()=>{if(!m.classList.contains('open'))m.hidden=true},1150)}};
 b.addEventListener('click',()=>set(!b.classList.contains('on')));
