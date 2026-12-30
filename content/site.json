@@ -109,31 +109,36 @@
       "title": "מרקוס רהיטים",
       "client": "מרקוס רהיטים",
       "image": "/pirsum/logo/markus.png",
-      "color": "#3b3430"
+      "color": "#3b3430",
+      "hidden": true
     },
     {
       "title": "PRO מימון",
       "client": "PRO מימון",
       "image": "/pirsum/logo/pro.png",
-      "color": "#464442"
+      "color": "#464442",
+      "hidden": true
     },
     {
       "title": "שרה לוי",
       "client": "שרה לוי",
       "image": "/pirsum/logo/sara.png",
-      "color": "#be4e68"
+      "color": "#be4e68",
+      "hidden": true
     },
     {
       "title": "שרה קרויזר",
       "client": "שרה קרויזר",
       "image": "/pirsum/logo/kreuzer.png",
-      "color": "#c82d3a"
+      "color": "#c82d3a",
+      "hidden": true
     },
     {
       "title": "מעבל",
       "client": "מעבל",
       "image": "/pirsum/logo/maabal.png",
-      "color": "#574238"
+      "color": "#574238",
+      "hidden": true
     }
   ],
   "projects": [
@@ -147,7 +152,8 @@
         "/pirsum/pj/bm-3.jpg",
         "/pirsum/pj/bm-5.jpg",
         "/pirsum/pj/bm-6.jpg"
-      ]
+      ],
+      "hidden": false
     },
     {
       "title": "עץ חיים היא",
@@ -160,27 +166,32 @@
         "/pirsum/pj/ec-5.jpg",
         "/pirsum/pj/ec-4.jpg",
         "/pirsum/pj/ec-6.jpg"
-      ]
+      ],
+      "hidden": false
     },
     {
       "title": "לט אבות מלאכה",
       "image": "/pirsum/pj/p3.jpg",
-      "fit": "חיתוך למסגרת"
+      "fit": "חיתוך למסגרת",
+      "hidden": true
     },
     {
       "title": "קישוטי קיר",
       "image": "/pirsum/pj/p4.jpg",
-      "fit": "חיתוך למסגרת"
+      "fit": "חיתוך למסגרת",
+      "hidden": true
     },
     {
       "title": "חוברת חוגים",
       "image": "/pirsum/pj/soon.jpg",
-      "fit": "חיתוך למסגרת"
+      "fit": "חיתוך למסגרת",
+      "hidden": true
     },
     {
       "title": "מארז לקלפים",
       "image": "/pirsum/pj/soon.jpg",
-      "fit": "חיתוך למסגרת"
+      "fit": "חיתוך למסגרת",
+      "hidden": true
     }
   ],
   "logos": [

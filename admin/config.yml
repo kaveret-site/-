@@ -44,6 +44,7 @@ collections:
             summary: "{{fields.title}}"
             fields:
               - { name: title, label: שם, widget: string }
+              - { name: hidden, label: "להסתיר מהאתר (עדיין לא מוכן)", widget: boolean, default: false, required: false }
               - { name: client, label: לקוח, widget: string, required: false }
               - { name: color, label: "צבע רקע (קוד צבע, למשל #3b3430)", widget: string, default: "#3b3430" }
               - { name: logo, label: לוגו למסך המלא, widget: image, required: false, hint: "אם ריק, תוצג התמונה" }
@@ -64,6 +65,7 @@ collections:
             summary: "{{fields.title}}"
             fields:
               - { name: title, label: שם הפרויקט, widget: string }
+              - { name: hidden, label: "להסתיר מהאתר (עדיין לא מוכן)", widget: boolean, default: false, required: false }
               - { name: image, label: תמונה ראשית, widget: image }
               - { name: fit, label: הצגת התמונה, widget: select, options: [תמונה שלמה, חיתוך למסגרת], default: תמונה שלמה }
               - { name: client, label: לקוח, widget: string, required: false }
